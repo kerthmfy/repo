@@ -18,9 +18,10 @@
       "minimum_os": "6.0",
       "icon": "assets/icons/marquee.png",
       "screenshots": [
-        "assets/screenshots/marquee/attachment-2.png",
-        "assets/screenshots/marquee/attachment-1.png",
-        "assets/screenshots/marquee/attachment-0.png"
+        "assets/screenshots/marquee/ipad-launch.png",
+        "assets/screenshots/marquee/iphone-foryou.png",
+        "assets/screenshots/marquee/iphone-library.png",
+        "assets/screenshots/marquee/iphone-profile.png"
       ],
       "source": "https://github.com/kerthmfy/Marquee-ios6",
       "changelog": [
