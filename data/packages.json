@@ -32,6 +32,28 @@
         "1.0 — Initial public release."
       ],
       "featured": true
+    },
+    {
+      "slug": "imdb-revival",
+      "package": "com.kerth.imdbrevival",
+      "tag": "IMDb 3.4.2 tweak",
+      "description": [
+        "Brings the IMDb 3.4.2 app back to life on iOS 6, on iPad and iPhone.",
+        "Home screen, title and actor pages, photos, cast and crew, genres and charts come from TMDB and OMDb. Ratings, watchlist and check-ins sync both ways with Simkl, and your Letterboxd diary ratings and reviews come in too.",
+        "Needs the IMDb 3.4.2 app and free OMDb and TMDB API keys, entered in Settings > IMDb Revival. Uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with IMDb."
+      ],
+      "minimum_os": "6.0",
+      "icon": "assets/icons/imdb-revival.png",
+      "screenshots": [],
+      "source": "https://github.com/kerthmfy/imdb-revival",
+      "changelog": [
+        "1.8.1 — iPhone support; Simkl sync works without a developer account; whole library imports on first launch; Cast & Crew with director and writer pages.",
+        "1.7.0 — Check-ins and Simkl watch history.",
+        "1.6.0 — Watchlist, synced with Simkl's Plan to Watch.",
+        "1.5.0 — Simkl ratings sync.",
+        "1.4.0 — TV episode guides."
+      ],
+      "featured": false
     }
   ]
 }

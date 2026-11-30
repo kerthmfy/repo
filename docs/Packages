@@ -1,3 +1,24 @@
+Package: com.kerth.imdbrevival
+Version: 1.8.1
+Architecture: iphoneos-arm
+Maintainer: kerthfyadao
+Installed-Size: 648
+Depends: mobilesubstrate, com.skyglow.tlsfix, preferenceloader
+Filename: debs/com.kerth.imdbrevival_1.8.1_iphoneos-arm.deb
+Size: 173134
+MD5sum: 385ae48a5e6e21020fc8f14e6b24d3cd
+SHA1: f2f57af72681890eb1e7e5b7a02bec9013f18401
+SHA256: a28994027c2146b8c744354c4af3e939cba2facea019c5565923598a9d54883b
+Section: Tweaks
+Priority: optional
+Homepage: https://github.com/kerthmfy/imdb-revival
+Description: Brings the IMDb 3.4.2 app back to life on iOS 6 (iPad and iPhone): home screen, title and actor pages, photos, cast and crew, genres and charts from TMDB and OMDb, plus ratings, watchlist and check-ins synced with Simkl and Letterboxd. Needs free OMDb and TMDB API keys (Settings > IMDb Revival). Uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with IMDb.
+Tag: purpose::extension
+Author: kerthfyadao
+Depiction: https://kerthmfy.github.io/repo/p/imdb-revival/
+Icon: https://kerthmfy.github.io/repo/assets/icons/imdb-revival.png
+Name: IMDb Revival
+
 Package: com.kerthmfy.marquee.app
 Version: 1.0.4
 Architecture: iphoneos-arm
