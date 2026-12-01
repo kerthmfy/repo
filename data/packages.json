@@ -25,6 +25,7 @@
       ],
       "source": "https://github.com/kerthmfy/Marquee-ios6",
       "changelog": [
+        "1.0.5 — Simplified app icon: bigger, heavier type inside a wider inner rule, so it reads at home-screen size.",
         "1.0.4 — Icon rebuilt from the SVG master; the Cydia page shows the rounded icon.",
         "1.0.3 — iPad section headers line up with the card column; a sync no longer drops the library.",
         "1.0.2 — Stray light bands under the navigation bars removed.",
