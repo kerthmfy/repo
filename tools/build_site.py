@@ -117,7 +117,7 @@ def install_link(repo):
 # Cydia loads a package's Depiction URL inside its own navigation controller,
 # with its own Install button. Its user agent ends in "Cydia/<version>", so the
 # page marks itself before first paint and the stylesheet hides the web-only
-# chrome (nav bar, tab bar, install buttons) in that mode.
+# chrome (nav bar, install buttons) in that mode.
 CYDIA_DETECT = (
     "<script>if(/Cydia\\//.test(navigator.userAgent)){"
     "document.documentElement.className+=' cydia';}</script>"
@@ -166,7 +166,6 @@ def page_shell(repo, title, description, root, canonical, body, back=None):
   </div>
 </header>
 %(body)s
-%(footer)s
 <script src="%(root)sassets/app.js"></script>
 </body>
 </html>
@@ -181,29 +180,7 @@ def page_shell(repo, title, description, root, canonical, body, back=None):
         "back": back_html,
         "github": escape(repo.get("github", "")),
         "body": body,
-        "footer": page_footer(repo, root),
     }
-
-
-def page_footer(repo, root):
-    """Black glossy tab bar, the site's navigation on every width."""
-    tabs = [
-        ("index.html", "&#8962;", "Home"),
-        ("index.html#packages", "&#9638;", "Packages"),
-        ("index.html#install", "&#8595;", "Install"),
-    ]
-    items = "".join(
-        '<a class="tab" href="%s%s"><span class="tab-icon">%s</span>%s</a>'
-        % (root, href, icon, label)
-        for href, icon, label in tabs
-    )
-    items += (
-        '<a class="tab" href="%s"><span class="tab-icon">&lt;/&gt;</span>Source</a>'
-        % escape(repo.get("github", ""))
-    )
-    return """<footer class="tabbar">
-  <div class="tabbar-inner">%(items)s</div>
-</footer>""" % {"items": items}
 
 
 def group(cells, label=None, footer=None, label_id=None, extra_class=""):
