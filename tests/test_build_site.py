@@ -22,7 +22,7 @@ Description: A standalone Simkl client.
 
 MANIFEST = {
     "repo": {
-        "name": "KMY Repo",
+        "name": "kerthmfy",
         "tagline": "iOS 6 apps and tweaks, made to feel native.",
         "url": "https://kerthmfy.github.io/repo/",
         "https_url": "https://kerthmfy.github.io/repo/",
@@ -138,7 +138,7 @@ class BuildSiteTests(unittest.TestCase):
 
         self.assertFalse(stale.exists())
 
-    def test_index_renders_every_featured_package(self):
+    def test_index_lists_featured_packages_first(self):
         second = json.loads(json.dumps(self.manifest["packages"][0]))
         second.update(
             {
@@ -150,6 +150,7 @@ class BuildSiteTests(unittest.TestCase):
                 "featured": True,
             }
         )
+        self.manifest["packages"][0]["featured"] = False
         self.manifest["packages"].append(second)
         self.write_manifest()
         self.write_packages(
@@ -168,9 +169,7 @@ class BuildSiteTests(unittest.TestCase):
         build_site.write_site(self.root)
 
         index = self.read("docs/index.html")
-        self.assertIn("Featured packages", index)
-        self.assertIn("Marquee", index)
-        self.assertIn("Second App", index)
+        self.assertLess(index.index("Second App"), index.index("Marquee"))
         self.assertIn('href="p/second/index.html"', index)
         self.assertTrue((self.root / "docs" / "p" / "second" / "index.html").is_file())
 
@@ -179,7 +178,7 @@ class BuildSiteTests(unittest.TestCase):
 
         index = self.read("docs/index.html")
 
-        self.assertIn("KMY Repo", index)
+        self.assertIn("kerthmfy", index)
         self.assertIn("Marquee", index)
         self.assertIn("1.0", index)
         self.assertIn("https://kerthmfy.github.io/repo/", index)
@@ -247,6 +246,63 @@ class BuildSiteTests(unittest.TestCase):
 
         self.assertIn("com.example.extra", str(caught.exception))
         self.assertIn("data/packages.json", str(caught.exception))
+
+    def test_package_page_marks_web_only_parts_for_cydia(self):
+        build_site.write_site(self.root)
+
+        page = self.read("docs/p/marquee/index.html")
+
+        self.assertIn(build_site.CYDIA_DETECT, page)
+        self.assertLess(page.index(build_site.CYDIA_DETECT), page.index("<title>"))
+        self.assertIn('class="app-buttons web-only"', page)
+        self.assertIn('class="bar-btn bar-back" href="../../index.html"', page)
+        self.assertIn(".cydia .web-only", (ROOT / "site" / "styles.css").read_text(encoding="utf-8"))
+
+    def test_changelog_entries_split_version_from_text(self):
+        self.assertEqual(("1.0", "Initial."), build_site.split_changelog_entry("1.0 \u2014 Initial."))
+        self.assertEqual(("", "No version"), build_site.split_changelog_entry("No version"))
+
+        build_site.write_site(self.root)
+
+        page = self.read("docs/p/marquee/index.html")
+        self.assertIn('<span class="change-version">1.0</span><p>Initial public release.</p>', page)
+
+    def test_matching_depiction_and_icon_urls_build(self):
+        self.write_packages(
+            PACKAGES_TEXT
+            + "Depiction: https://kerthmfy.github.io/repo/p/marquee/\n"
+            "Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png\n"
+        )
+
+        build_site.write_site(self.root)
+
+        self.assertTrue((self.root / "docs" / "p" / "marquee" / "index.html").is_file())
+
+    def test_depiction_url_that_the_site_does_not_serve_raises(self):
+        self.write_packages(
+            PACKAGES_TEXT + "Depiction: https://kerthmfy.github.io/repo/p/old-slug/\n"
+        )
+
+        with self.assertRaises(ValueError) as caught:
+            build_site.write_site(self.root)
+
+        self.assertIn("Depiction", str(caught.exception))
+        self.assertIn("p/marquee/", str(caught.exception))
+        self.assertFalse((self.root / "docs" / "index.html").exists())
+
+    def test_real_manifest_matches_published_depictions(self):
+        manifest = build_site.load_manifest(ROOT / "data" / "packages.json")
+        stanzas = build_site.parse_packages(
+            (ROOT / "docs" / "Packages").read_text(encoding="utf-8")
+        )
+        by_id = {stanza["Package"]: stanza for stanza in stanzas}
+        repo = manifest["repo"]
+        for package in manifest["packages"]:
+            stanza = by_id[package["package"]]
+            self.assertEqual(
+                build_site.site_url(repo, "p/%s/" % package["slug"]),
+                stanza.get("Depiction"),
+            )
 
     def test_real_stylesheet_is_ios6_safe_and_displays_main(self):
         css = (ROOT / "site" / "styles.css").read_text(encoding="utf-8")

@@ -144,14 +144,14 @@ digest_line() {
 }
 
 {
-  echo "Origin: KMY"
-  echo "Label: KMY Repo"
+  echo "Origin: kerthmfy"
+  echo "Label: kerthmfy"
   echo "Suite: stable"
   echo "Version: 1.0"
   echo "Codename: ios"
   echo "Architectures: iphoneos-arm"
   echo "Components: main"
-  echo "Description: iOS 6 apps and tweaks by KMY."
+  echo "Description: iOS 6 apps and tweaks by kerthmfy."
   echo "Date: $(date -u '+%a, %d %b %Y %H:%M:%S UTC')"
   echo "MD5Sum:"
   digest_line md5 "$SCRATCH/Packages" Packages

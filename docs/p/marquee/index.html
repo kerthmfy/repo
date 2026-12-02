@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="format-detection" content="telephone=no">
-<title>Marquee 1.0.5 — KMY Repo</title>
+<script>if(/Cydia\//.test(navigator.userAgent)){document.documentElement.className+=' cydia';}</script>
+<title>Marquee 1.0.5 — kerthmfy</title>
 <meta name="description" content="A standalone, native Simkl client for iOS 6.">
 <link rel="canonical" href="https://kerthmfy.github.io/repo/p/marquee/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="KMY Repo">
-<meta property="og:title" content="Marquee 1.0.5 — KMY Repo">
+<meta property="og:site_name" content="kerthmfy">
+<meta property="og:title" content="Marquee 1.0.5 — kerthmfy">
 <meta property="og:description" content="A standalone, native Simkl client for iOS 6.">
 <meta property="og:url" content="https://kerthmfy.github.io/repo/p/marquee/">
 <meta property="og:image" content="https://kerthmfy.github.io/repo/assets/og.png">
@@ -18,99 +19,44 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 <body>
-<header class="nav">
-  <div class="nav-inner">
-    <a class="nav-brand" href="../../index.html">
-      <span class="nav-mark">KMY</span>
-      <span class="nav-title">KMY Repo</span>
-    </a>
-    <nav class="nav-links">
-      <a class="nav-link" href="../../index.html">Home</a>
-      <a class="nav-link" href="../../index.html#packages">Packages</a>
-      <a class="nav-link" href="../../index.html#install">Install</a>
-      <a class="nav-link" href="https://github.com/kerthmfy/repo">GitHub</a>
-    </nav>
-    <div class="clear"></div>
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="bar-btn bar-back" href="../../index.html">Packages</a>
+    <a class="navbar-title" href="../../index.html">kerthmfy</a>
+    <a class="bar-btn bar-right" href="https://github.com/kerthmfy/repo">GitHub</a>
   </div>
 </header>
 <main class="wrap">
-  <p class="back-link"><a href="../../index.html">&#8249; All packages</a></p>
-
-  <section class="card package-head">
+  <section class="app-head">
     <img class="app-icon app-icon-lg" src="../../assets/icons/marquee.png" alt="Marquee icon" width="96" height="96">
-    <div class="package-head-body">
-      <h1>Marquee <span class="version-chip">1.0.5</span></h1>
-      <p class="package-tag">Simkl client &middot; iOS 6.0+</p>
-      <div class="package-lede"><p>A standalone, native Simkl client for iOS 6.</p></div>
-      <p class="package-buttons">
+    <div class="app-head-body">
+      <h1>Marquee</h1>
+      <p class="app-tag">Simkl client</p>
+      <p class="app-meta">Version 1.0.5 &middot; 1.9 MB &middot; iOS 6.0+</p>
+      <p class="app-buttons web-only">
         <a class="btn btn-green" href="cydia://url/https://cydia.saurik.com/api/share#?source=https%3A%2F%2Fkerthmfy.github.io%2Frepo%2F">Add to Cydia</a>
         <a class="btn btn-blue" href="../../debs/com.kerthmfy.marquee.app_1.0.5_iphoneos-arm.deb">Download .deb</a>
       </p>
     </div>
-    <div class="clear"></div>
   </section>
 
-  <h2 class="section-label">Screenshots</h2>
-  <div class="card shots-card">
-    <div class="shots">
-      <div class="shot">
-        <img src="../../assets/screenshots/marquee/ipad-launch.png" alt="Marquee screenshot">
-      </div><div class="shot">
-        <img src="../../assets/screenshots/marquee/iphone-foryou.png" alt="Marquee screenshot">
-      </div><div class="shot">
-        <img src="../../assets/screenshots/marquee/iphone-library.png" alt="Marquee screenshot">
-      </div><div class="shot">
-        <img src="../../assets/screenshots/marquee/iphone-profile.png" alt="Marquee screenshot">
-      </div>
-      <div class="clear"></div>
-    </div>
-  </div>
+  <section class="group-section"><h2 class="group-label">Screenshots</h2><div class="shots"><img class="shot" src="../../assets/screenshots/marquee/ipad-launch.png" alt="Marquee screenshot 1"><img class="shot" src="../../assets/screenshots/marquee/iphone-foryou.png" alt="Marquee screenshot 2"><img class="shot" src="../../assets/screenshots/marquee/iphone-library.png" alt="Marquee screenshot 3"><img class="shot" src="../../assets/screenshots/marquee/iphone-profile.png" alt="Marquee screenshot 4"></div></section>
 
-  <h2 class="section-label">About this package</h2>
-  <div class="card">
-    <p>For You, Library, Search and Profile live in an iOS 6 card stack, with poster-led detail pages and a season-selectable episode guide.</p>
-  </div>
+  <section class="group-section"><h2 class="group-label">Description</h2>
+<div class="group"><div class="cell prose"><p>A standalone, native Simkl client for iOS 6.</p><p>For You, Library, Search and Profile live in an iOS 6 card stack, with poster-led detail pages and a season-selectable episode guide.</p></div></div></section>
 
-  <h2 class="section-label">Install</h2>
-  <div class="card install-card">
-    <p class="install-lead">Add the KMY source once. Cydia will then offer every app here, including updates.</p>
-    <div class="source-row">
-      <div class="source-field" id="source-url">https://kerthmfy.github.io/repo/</div>
-      <button type="button" class="btn btn-blue copy-btn" data-copy="https://kerthmfy.github.io/repo/">Copy</button>
-    </div>
-    <p class="center"><a class="btn btn-green btn-wide" href="cydia://url/https://cydia.saurik.com/api/share#?source=https%3A%2F%2Fkerthmfy.github.io%2Frepo%2F">Add to Cydia</a></p>
-    <p class="note">If Cydia warns that the source is unsigned, tap <strong>Add Anyway</strong>. The packages themselves are still installed normally.</p>
-    <ol class="steps"><li><span class="step-number">1</span>Open <strong>Cydia</strong> and choose <strong>Sources</strong>.</li><li><span class="step-number">2</span>Tap <strong>Edit</strong>, then <strong>Add</strong>.</li><li><span class="step-number">3</span>Enter the source above, tap <strong>Add Source</strong>, then search for the app.</li></ol>
-  </div>
+  <section class="group-section"><h2 class="group-label">Version history</h2>
+<div class="group"><div class="cell cell-change"><span class="change-version">1.0.5</span><p>Simplified app icon: bigger, heavier type inside a wider inner rule, so it reads at home-screen size.</p></div><div class="cell cell-change"><span class="change-version">1.0.4</span><p>Icon rebuilt from the SVG master; the Cydia page shows the rounded icon.</p></div><div class="cell cell-change"><span class="change-version">1.0.3</span><p>iPad section headers line up with the card column; a sync no longer drops the library.</p></div><div class="cell cell-change"><span class="change-version">1.0.2</span><p>Stray light bands under the navigation bars removed.</p></div><div class="cell cell-change"><span class="change-version">1.0.1</span><p>Publishing verification and version bump.</p></div><div class="cell cell-change"><span class="change-version">1.0</span><p>Initial public release.</p></div></div></section>
 
-  <h2 class="section-label">Package details</h2>
-  <div class="card">
-    <table class="meta-table">
-      <tbody>
-        <tr><th>Package</th><td class="mono">com.kerthmfy.marquee.app</td></tr>
-        <tr><th>Version</th><td>1.0.5</td></tr>
-        <tr><th>Section</th><td>Entertainment</td></tr>
-        <tr><th>Architecture</th><td>iphoneos-arm</td></tr>
-        <tr><th>Size</th><td>1.9 MB</td></tr>
-        <tr><th>Requires</th><td>firmware (&gt;= 6.0)</td></tr>
-        <tr><th>Source code</th><td><a href="https://github.com/kerthmfy/Marquee-ios6">https://github.com/kerthmfy/Marquee-ios6</a></td></tr>
-      </tbody>
-    </table>
-  </div>
+  <section class="group-section"><h2 class="group-label">Information</h2>
+<div class="group"><div class="cell cell-value"><span class="cell-label">Package</span><span class="cell-detail"><span class="mono">com.kerthmfy.marquee.app</span></span></div><div class="cell cell-value"><span class="cell-label">Version</span><span class="cell-detail">1.0.5</span></div><div class="cell cell-value"><span class="cell-label">Section</span><span class="cell-detail">Entertainment</span></div><div class="cell cell-value"><span class="cell-label">Size</span><span class="cell-detail">1.9 MB</span></div><div class="cell cell-value"><span class="cell-label">Requires</span><span class="cell-detail">firmware (&gt;= 6.0)</span></div><div class="cell cell-value"><span class="cell-label">Developer</span><span class="cell-detail">kerthmfy</span></div></div></section>
 
-  <h2 class="section-label">Version history</h2>
-  <div class="card">
-    <ul class="changelog"><li>1.0.5 — Simplified app icon: bigger, heavier type inside a wider inner rule, so it reads at home-screen size.</li><li>1.0.4 — Icon rebuilt from the SVG master; the Cydia page shows the rounded icon.</li><li>1.0.3 — iPad section headers line up with the card column; a sync no longer drops the library.</li><li>1.0.2 — Stray light bands under the navigation bars removed.</li><li>1.0.1 — Publishing verification and version bump.</li><li>1.0 — Initial public release.</li></ul>
-  </div>
+  <section class="group-section"><h2 class="group-label">Links</h2>
+<div class="group"><a class="cell cell-link" href="https://github.com/kerthmfy/Marquee-ios6">Source code</a><a class="cell cell-link web-only" href="../../index.html#install">Add the kerthmfy source</a></div></section>
 </main>
-<footer class="footer">
-  <div class="footer-inner">
-    <a class="tab" href="../../index.html"><span class="tab-icon">&#8962;</span>Home</a>
-    <a class="tab" href="../../index.html#packages"><span class="tab-icon">&#9638;</span>Packages</a>
-    <a class="tab" href="../../index.html#install"><span class="tab-icon">&#8595;</span>Install</a>
-    <a class="tab" href="https://github.com/kerthmfy/repo"><span class="tab-icon tab-code">&lt;/&gt;</span>Source</a>
-    <div class="footer-note">KMY Repo &middot; Static, fast, iOS 6 friendly</div>
-  </div>
+<footer class="tabbar">
+  <div class="tabbar-inner"><a class="tab" href="../../index.html"><span class="tab-icon">&#8962;</span>Home</a><a class="tab" href="../../index.html#packages"><span class="tab-icon">&#9638;</span>Packages</a><a class="tab" href="../../index.html#install"><span class="tab-icon">&#8595;</span>Install</a><a class="tab" href="https://github.com/kerthmfy/repo"><span class="tab-icon">&lt;/&gt;</span>Source</a></div>
+  <p class="tabbar-note">kerthmfy &middot; static files, iOS 6 friendly</p>
 </footer>
 <script src="../../assets/app.js"></script>
 </body>
