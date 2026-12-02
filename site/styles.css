@@ -599,7 +599,7 @@ main {
 
 .tabbar {
   margin-top: 10px;
-  padding: 4px 0 10px;
+  padding: 4px 0;
   border-top: 1px solid #000000;
   background-color: #141414;
   background-image: -webkit-linear-gradient(top, #3c3c3c 0%, #232323 50%, #141414 51%, #0a0a0a 100%);
@@ -634,13 +634,6 @@ main {
   display: block;
   font-size: 20px;
   line-height: 24px;
-}
-
-.tabbar-note {
-  margin: 6px 0 0;
-  color: #6f6f6f;
-  font-size: 11px;
-  text-align: center;
 }
 
 /* ------------------------------------------------------------------ */

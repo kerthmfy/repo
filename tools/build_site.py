@@ -203,8 +203,7 @@ def page_footer(repo, root):
     )
     return """<footer class="tabbar">
   <div class="tabbar-inner">%(items)s</div>
-  <p class="tabbar-note">%(name)s &middot; static files, iOS 6 friendly</p>
-</footer>""" % {"items": items, "name": escape(repo.get("name", "kerthmfy"))}
+</footer>""" % {"items": items}
 
 
 def group(cells, label=None, footer=None, label_id=None, extra_class=""):
