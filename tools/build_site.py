@@ -336,8 +336,6 @@ def index_page(repo, manifest, published):
   %(packages)s
 
   %(install)s
-
-  <p class="colophon">Every package here is made for iOS 6, with native UIKit controls and no modern runtime dependencies. The source and this catalog are plain static files, so they load quickly even on an iPhone 4S.</p>
 </main>""" % {
         "name": repo_name,
         "tagline": escape(repo.get("tagline", "")),

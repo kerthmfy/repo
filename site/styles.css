@@ -217,18 +217,12 @@ main {
   box-shadow: 0 1px 0 #ffffff;
 }
 
-.group-footer,
-.colophon {
+.group-footer {
   margin: 8px 16px 0;
   color: #4c566c;
   font-size: 14px;
   text-align: center;
   text-shadow: 0 1px 0 #ffffff;
-}
-
-.colophon {
-  margin-top: 26px;
-  font-size: 13px;
 }
 
 .cell {
