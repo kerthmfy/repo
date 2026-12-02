@@ -304,6 +304,16 @@ class BuildSiteTests(unittest.TestCase):
                 stanza.get("Depiction"),
             )
 
+    def test_masthead_logo_links_to_website_when_set(self):
+        build_site.write_site(self.root)
+        self.assertNotIn("masthead-logo", self.read("docs/index.html"))
+
+        self.manifest["repo"]["website"] = "https://example.test/me/"
+        self.write_manifest()
+        build_site.write_site(self.root)
+
+        self.assertIn('<a class="masthead-logo" href="https://example.test/me/"', self.read("docs/index.html"))
+
     def test_real_stylesheet_is_ios6_safe_and_displays_main(self):
         css = (ROOT / "site" / "styles.css").read_text(encoding="utf-8")
 

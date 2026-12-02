@@ -289,6 +289,19 @@ def package_row(package, published):
     }
 
 
+def masthead_logo(repo):
+    """The repo icon, linked to the owner's personal site when one is set."""
+    img = '<img class="app-icon app-icon-lg" src="CydiaIcon.png" alt="%s" width="96" height="96">'
+    website = repo.get("website", "")
+    if not website:
+        return img % ""
+    return '<a class="masthead-logo" href="%s" title="%s">%s</a>' % (
+        escape(website),
+        escape(website),
+        img % ("Visit " + escape(repo.get("name", "kerthmfy"))),
+    )
+
+
 def index_page(repo, manifest, published):
     """Render the catalog home page."""
     repo_name = escape(repo.get("name", "kerthmfy"))
@@ -304,7 +317,7 @@ def index_page(repo, manifest, published):
 
     body = """<main class="wrap">
   <section class="masthead">
-    <img class="app-icon app-icon-lg" src="CydiaIcon.png" alt="" width="96" height="96">
+    %(logo)s
     <h1>%(name)s</h1>
     <p class="tagline">%(tagline)s</p>
   </section>
@@ -314,6 +327,7 @@ def index_page(repo, manifest, published):
   %(install)s
 </main>""" % {
         "name": repo_name,
+        "logo": masthead_logo(repo),
         "tagline": escape(repo.get("tagline", "")),
         "packages": group(
             package_cells, label="Packages", label_id="packages", extra_class="pkg-table"

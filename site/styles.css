@@ -330,6 +330,16 @@ main {
   margin: 0 auto;
 }
 
+.masthead-logo {
+  display: inline-block;
+  -webkit-border-radius: 18px;
+  border-radius: 18px;
+}
+
+.masthead-logo:active .app-icon {
+  opacity: 0.8;
+}
+
 .pkg-row {
   min-height: 80px;
 }
