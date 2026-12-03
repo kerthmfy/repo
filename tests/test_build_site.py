@@ -343,6 +343,17 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn('href="changelog/"', page)
         self.assertIn("Initial public release.", self.read("docs/p/marquee/changelog/index.html"))
 
+    def test_sub_pages_have_a_back_row_visible_in_cydia(self):
+        self.manifest["packages"][0]["changelog"] = ["1.1 — Newer.", "1.0 — Initial public release."]
+        self.write_manifest()
+
+        build_site.write_site(self.root)
+
+        for sub in ("changelog", "screenshots"):
+            page = self.read("docs/p/marquee/%s/index.html" % sub)
+            self.assertIn('<a class="box row back" href="../">&lsaquo; Back to Marquee</a>', page)
+            self.assertLess(page.index("Back to Marquee"), page.index("<h2>"))
+
     def test_single_changelog_entry_has_no_sub_page(self):
         build_site.write_site(self.root)
 

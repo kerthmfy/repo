@@ -377,6 +377,7 @@ h2{margin:18px 10px 0;font-size:19px;color:#4c566c;text-shadow:0 1px 0 #fff}
 .row{position:relative;font-size:17px;font-weight:bold;color:#000;padding:13px 34px 13px 12px}
 .row:after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-5px;
 border-top:3px solid #7f7f7f;border-right:3px solid #7f7f7f;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.back{color:#2a5db0;padding-right:12px}.back:after{display:none}
 .row small{display:block;font-size:13px;font-weight:normal;color:#555}
 .kv{display:block;overflow:hidden;padding:3px 0}
 .kv b{float:left}.kv span{float:right;color:#385487;text-align:right;max-width:65%}
@@ -449,6 +450,15 @@ def changelog_box(entry):
 def back_link(href, label):
     """Web-only way back; Cydia has its own navigation bar."""
     return '<p class="note web-only"><a href="%s">&lsaquo; %s</a></p>' % (escape(href), escape(label))
+
+
+def back_row(name):
+    """Way back from a sub-page to the package page, shown in Cydia too.
+
+    Cydia opens a depiction's links inside the same page view, where its own
+    Back button leaves the package entirely, so sub-pages carry their own.
+    """
+    return '<a class="box row back" href="../">&lsaquo; Back to %s</a>' % escape(name)
 
 
 def package_page(repo, package, metadata):
@@ -555,8 +565,7 @@ def package_page(repo, package, metadata):
 def changelog_page(repo, package, metadata):
     """Every changelog entry, newest first."""
     name = metadata.get("Name", package.get("slug", ""))
-    body = "<h2>Changelog</h2>\n" + "\n".join(changelog_box(e) for e in package.get("changelog", []))
-    body += "\n" + back_link("../", name)
+    body = back_row(name) + "\n<h2>Changelog</h2>\n" + "\n".join(changelog_box(e) for e in package.get("changelog", []))
     return depiction_shell("%s changelog" % name, body)
 
 
@@ -567,7 +576,7 @@ def screenshots_page(repo, package, metadata):
         '<img class="shot" src="../../../%s" alt="%s screenshot %d">' % (escape(src), escape(name), i + 1)
         for i, src in enumerate(package.get("screenshots", []))
     )
-    body = "<h2>Screenshots</h2>\n" + shots + "\n" + back_link("../", name)
+    body = back_row(name) + "\n<h2>Screenshots</h2>\n" + shots
     return depiction_shell("%s screenshots" % name, body)
 
 
@@ -587,6 +596,7 @@ def app_install_page(repo, package, metadata):
     name = metadata.get("Name", package.get("slug", ""))
     notes = "".join("<p>%s</p>" % escape(n) for n in app.get("notes", []))
     body = [
+        back_row(name),
         "<h2>%s</h2>" % escape(app.get("title", "Install the app")),
         '<div class="box dashed">%s</div>' % notes if notes else "",
     ]
@@ -598,7 +608,6 @@ def app_install_page(repo, package, metadata):
         body.append(depiction_row(link["href"], link["title"], link.get("subtitle", "")))
     if app.get("source_url"):
         body.append(depiction_row(app["source_url"], "Where the app comes from", app.get("source_name", "")))
-    body.append(back_link("../", name))
     return depiction_shell(app.get("title", "Install the app"), "\n".join(body))
 
 
