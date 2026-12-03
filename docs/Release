@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm
 Components: main
 Description: iOS 6 apps and tweaks by kerthmfy.
-Date: Wed, 02 Dec 2026 15:14:14 UTC
+Date: Thu, 03 Dec 2026 06:21:30 UTC
 MD5Sum:
- 514db55453bf4cfa8179b9fe3b802ea7 1788 Packages
- 4fcda5f63b606e5948737af7187300c8 1013 Packages.bz2
- 8e8d0f4b1e8ecab1a2f3df5ebbc2adba 924 Packages.gz
+ 7b843c4cdb2137664acbe705b09a53f9 4987 Packages
+ 30605c92e75e31e8556040f2a5dce599 1830 Packages.bz2
+ fd8f625ff842b9aa4a6e5af5231793e9 1692 Packages.gz
 SHA1:
- 16c63acaf008a825b4160f243072a8dd8f5cf5e4 1788 Packages
- 512afca34669c8db698c8b032eb18bfc2741e125 1013 Packages.bz2
- 191bbe3ebc25febd57072b13067e7588b62593dd 924 Packages.gz
+ 1d934731a132a4c5aeb1afcf5810d4d70821c98c 4987 Packages
+ 66eb1d2b87624ed6ecfb26acb99a8cf269940c4f 1830 Packages.bz2
+ f2bae7ef76bdc13c4134ea9e9a583e5e511ba26a 1692 Packages.gz
 SHA256:
- 8d1c3e1f7b16f7ffab67a7e3401fa80eaf9f6c51858a8e25ceb730d09815d113 1788 Packages
- b494de64fd98e134d13d6ac6a1f8e5d85a49a54632a2a2c99109c8b10ed5c275 1013 Packages.bz2
- 4822e229c0d792acbfacbca7d9cae438e7006543861067823395017a8d695e6d 924 Packages.gz
+ ea434a06eaf019b4b1d2ccc337ee4049f0184480fe8d741dbb4b6ed04970a5d0 4987 Packages
+ 37b1199c653621c0a4f49c59174ea8199fc7fc8a4156870031cbf050c662c4ea 1830 Packages.bz2
+ 376214a3680fa0594a57e1abd4a69122b87a446280feb8200ac68667cd95569b 1692 Packages.gz

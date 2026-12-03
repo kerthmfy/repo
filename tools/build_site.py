@@ -346,116 +346,298 @@ def index_page(repo, manifest, published):
 
 
 # ---------------------------------------------------------------------------
-# Package detail page (also the Cydia depiction)
+# Package pages (also the Cydia depiction)
 # ---------------------------------------------------------------------------
 
-def package_page(repo, package, metadata):
-    """Render one package page, two directories below the site root.
+# Package pages are what Cydia loads as the depiction, over a slow TLS link on
+# an iOS 6 device. Each one is a single self-contained document: the styles
+# are inline, the page needs no script file, and in Cydia it loads no images
+# (the icon is a CSS background on a web-only element, which WebKit does not
+# fetch while that element is hidden). Screenshots, the full changelog and app
+# install links live on sub-pages that load only when tapped.
+DEPICTION_CSS = """
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 24px;font:15px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;
+background:#d6dbe3 -webkit-repeating-linear-gradient(left,#d6dbe3 0,#d6dbe3 5px,#cfd5de 5px,#cfd5de 7px);}
+a{color:#2a5db0;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:6px 9px 0}
+.box{display:block;background:#fff;border:1px solid #a9adb3;border-radius:9px;padding:9px 12px;margin:9px 0;
+-webkit-box-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.box p{margin:0 0 8px}.box p:last-child{margin-bottom:0}
+.dashed{background:#eef0f3;border:1px dashed #9ea3aa}
+.ok{background:#e1f5d9;border-color:#9bc48d;font-size:18px;font-weight:bold;padding:12px}
+.bad{background:#f8dcdc;border-color:#d28d8d;font-size:16px;font-weight:bold;padding:12px}
+.mark{display:inline-block;width:28px;height:28px;margin:-4px 10px -6px 0;border-radius:14px;text-align:center;
+font:bold 20px/28px Helvetica,Arial,sans-serif;color:#fff}
+.ok .mark{background:#3aa52c}.bad .mark{background:#c23a3a}
+.compat{display:none}
+.note{margin:6px 0 2px;text-align:center;font-size:12px;color:#333;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+h2{margin:18px 10px 0;font-size:19px;color:#4c566c;text-shadow:0 1px 0 #fff}
+.ver{font-weight:bold;padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed #b5b9bf}
+.row{position:relative;font-size:17px;font-weight:bold;color:#000;padding:13px 34px 13px 12px}
+.row:after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-5px;
+border-top:3px solid #7f7f7f;border-right:3px solid #7f7f7f;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.row small{display:block;font-size:13px;font-weight:normal;color:#555}
+.kv{display:block;overflow:hidden;padding:3px 0}
+.kv b{float:left}.kv span{float:right;color:#385487;text-align:right;max-width:65%}
+.head{overflow:hidden;padding:14px 4px 4px}
+.icon{float:left;width:72px;height:72px;margin-right:12px;border-radius:14px;background-size:72px 72px;
+-webkit-box-shadow:0 1px 3px rgba(0,0,0,.4);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.head h1{margin:6px 0 2px;font-size:22px}.head p{margin:0;color:#444}
+.btns{margin:10px 0 0}
+.btn{display:inline-block;padding:7px 14px;margin:0 6px 6px 0;border-radius:6px;color:#fff;font-weight:bold;
+border:1px solid rgba(0,0,0,.35);background:#2d6fd2}
+.btn.green{background:#3d9a30}
+.shot{display:block;max-width:100%;margin:10px auto;border-radius:6px}
+.mono{font-family:Menlo,Courier,monospace;font-size:12px}
+.cydia .web-only{display:none}
+"""
 
-    The same page is the package's Cydia Depiction. Web-only parts carry the
-    `web-only` class so the stylesheet drops them inside Cydia.
-    """
-    root = "../../"
-    slug = package.get("slug", "")
-    name = escape(metadata.get("Name", slug))
-    version = escape(metadata.get("Version", ""))
-    minimum_os = escape(package.get("minimum_os", ""))
-    deb_url = root + metadata.get("Filename", "")
+# Shows the compatibility box that matches the device's iOS version. Only iOS
+# user agents (Cydia, Mobile Safari) carry "OS x_y"; elsewhere nothing shows.
+COMPAT_SCRIPT = """<script>(function(){var m=/OS (\\d+)_(\\d+)/.exec(navigator.userAgent),n=document.body.getAttribute('data-min').split('.');
+if(!m)return;var ok=+m[1]>+n[0]||(+m[1]==+n[0]&&+m[2]>=+(n[1]||0));
+document.getElementById(ok?'compat-ok':'compat-bad').style.display='block';})();</script>"""
 
-    head = """<section class="app-head">
-    <img class="app-icon app-icon-lg" src="%(root)s%(icon)s" alt="%(name)s icon" width="96" height="96">
-    <div class="app-head-body">
-      <h1>%(name)s</h1>
-      <p class="app-tag">%(tag)s</p>
-      <p class="app-meta">Version %(version)s &middot; %(size)s &middot; iOS %(minimum_os)s+</p>
-      <p class="app-buttons web-only">
-        <a class="btn btn-green" href="%(install_link)s">Add to Cydia</a>
-        <a class="btn btn-blue" href="%(deb_url)s">Download .deb</a>
-      </p>
-    </div>
-  </section>""" % {
-        "root": root,
-        "icon": escape(package.get("icon", "")),
-        "name": name,
-        "tag": escape(package.get("tag", "")),
-        "version": version,
-        "size": escape(format_size(metadata.get("Size", ""))),
-        "minimum_os": minimum_os,
-        "install_link": escape(install_link(repo)),
-        "deb_url": escape(deb_url),
+
+def depiction_shell(title, body, min_os="", canonical=""):
+    """A self-contained page in Cydia's own depiction style."""
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+%(cydia_detect)s
+<title>%(title)s</title>%(canonical)s
+<style>%(css)s</style>
+</head>
+<body data-min="%(min_os)s">
+<div class="wrap">
+%(body)s
+</div>
+</body>
+</html>
+""" % {
+        "cydia_detect": CYDIA_DETECT,
+        "title": escape(title),
+        "canonical": '\n<link rel="canonical" href="%s">' % escape(canonical) if canonical else "",
+        "css": DEPICTION_CSS.strip(),
+        "min_os": escape(min_os),
+        "body": body,
     }
 
-    sections = []
 
-    screenshots = package.get("screenshots", [])
-    if screenshots:
-        shots = "".join(
-            '<img class="shot" src="%s%s" alt="%s screenshot %d">'
-            % (root, escape(src), name, index + 1)
-            for index, src in enumerate(screenshots)
+def depiction_row(href, title, subtitle="", extra_class=""):
+    """A white tappable box with a disclosure chevron, like Cydia's rows."""
+    sub = "<small>%s</small>" % escape(subtitle) if subtitle else ""
+    return '<a class="box row%s" href="%s">%s%s</a>' % (
+        " " + extra_class if extra_class else "",
+        escape(href),
+        escape(title),
+        sub,
+    )
+
+
+def changelog_box(entry):
+    """One changelog entry: version on a dashed rule, then the notes."""
+    version, text = split_changelog_entry(entry)
+    heading = '<div class="ver">Version %s</div>' % escape(version) if version else ""
+    return '<div class="box">%s<p>%s</p></div>' % (heading, escape(text))
+
+
+def back_link(href, label):
+    """Web-only way back; Cydia has its own navigation bar."""
+    return '<p class="note web-only"><a href="%s">&lsaquo; %s</a></p>' % (escape(href), escape(label))
+
+
+def package_page(repo, package, metadata):
+    """Render one package's depiction, two directories below the site root."""
+    root = "../../"
+    slug = package.get("slug", "")
+    name = metadata.get("Name", slug)
+    version = metadata.get("Version", "")
+    minimum_os = package.get("minimum_os", "")
+    deb_url = root + metadata.get("Filename", "")
+    parts = []
+
+    # Browser-only header: icon, name and the ways to install.
+    parts.append(
+        """<div class="head web-only">
+<div class="icon" style="background-image:url('%(root)s%(icon)s')"></div>
+<h1>%(name)s</h1>
+<p>%(tag)s</p>
+<p>Version %(version)s &middot; %(size)s</p>
+<p class="btns"><a class="btn green" href="%(add)s">Add to Cydia</a><a class="btn" href="%(deb)s">Download .deb</a></p>
+</div>"""
+        % {
+            "root": root,
+            "icon": escape(package.get("icon", "")),
+            "name": escape(name),
+            "tag": escape(package.get("tag", "")),
+            "version": escape(version),
+            "size": escape(format_size(metadata.get("Size", ""))),
+            "add": escape(install_link(repo)),
+            "deb": escape(deb_url),
+        }
+    )
+
+    if minimum_os:
+        parts.append(
+            '<div class="box ok compat" id="compat-ok"><span class="mark">&#10003;</span>Your device is compatible!</div>'
+            '<div class="box bad compat" id="compat-bad"><span class="mark">!</span>Requires iOS %s or later</div>'
+            % escape(minimum_os)
         )
-        sections.append(
-            '<section class="group-section"><h2 class="group-label">Screenshots</h2>'
-            '<div class="shots">%s</div></section>' % shots
-        )
+
+    extras = []
+    if package.get("app_install"):
+        extras.append("app install")
+    if package.get("screenshots"):
+        extras.append("screenshots")
+    if len(package.get("changelog", [])) > 1:
+        extras.append("full changelog")
+    if extras:
+        listed = ", ".join(extras[:-1]) + (" & " if len(extras) > 1 else "") + extras[-1]
+        parts.append('<p class="note">%s can be found below</p>' % escape(listed[0].upper() + listed[1:]))
 
     paragraphs = package.get("description", [])
     if paragraphs:
-        prose = "".join("<p>%s</p>" % escape(p) for p in paragraphs)
-        sections.append(group('<div class="cell prose">%s</div>' % prose, label="Description"))
+        parts.append("<h2>Description</h2>")
+        parts.append(
+            '<div class="box dashed">%s</div>' % "".join("<p>%s</p>" % escape(p) for p in paragraphs)
+        )
 
     changelog = package.get("changelog", [])
     if changelog:
-        entries = ""
-        for entry in changelog:
-            entry_version, text = split_changelog_entry(entry)
-            heading = (
-                '<span class="change-version">%s</span>' % escape(entry_version)
-                if entry_version
-                else ""
-            )
-            entries += '<div class="cell cell-change">%s<p>%s</p></div>' % (
-                heading,
-                escape(text),
-            )
-        sections.append(group(entries, label="Version history"))
+        parts.append("<h2>Changelog</h2>")
+        parts.append(changelog_box(changelog[0]))
+
+    rows = []
+    if len(changelog) > 1:
+        rows.append(depiction_row("changelog/", "View full changelog"))
+    if package.get("screenshots"):
+        rows.append(depiction_row("screenshots/", "Screenshots", "%d images" % len(package["screenshots"])))
+    app = package.get("app_install")
+    if app:
+        rows.append(depiction_row("install/", app.get("title", "Install the app"), app.get("subtitle", "")))
+    if package.get("source"):
+        rows.append(depiction_row(package["source"], "Source code", "GitHub"))
+    if rows:
+        parts.append("\n".join(rows))
 
     depends = metadata.get("Depends", "")
-    info = "".join(
-        [
-            value_cell("Package", '<span class="mono">%s</span>' % escape(package.get("package", ""))),
-            value_cell("Version", version),
-            value_cell("Section", escape(metadata.get("Section", ""))),
-            value_cell("Size", escape(format_size(metadata.get("Size", "")))),
-            value_cell("Requires", escape(depends) if depends else "iOS %s+" % minimum_os),
-        ]
+    info = [
+        ("Version", escape(version)),
+        ("Size", escape(format_size(metadata.get("Size", "")))),
+        ("Requires", escape(depends) if depends else "iOS %s+" % escape(minimum_os)),
+    ]
+    if metadata.get("Author"):
+        info.append(("Developer", escape(metadata["Author"])))
+    info.append(("Package", '<span class="mono">%s</span>' % escape(package.get("package", ""))))
+    parts.append("<h2>Information</h2>")
+    parts.append(
+        '<div class="box">%s</div>'
+        % "".join('<div class="kv"><b>%s</b><span>%s</span></div>' % (k, v) for k, v in info)
     )
-    author = metadata.get("Author", "")
-    if author:
-        info += value_cell("Developer", escape(author))
-    sections.append(group(info, label="Information"))
 
-    links = ""
-    if package.get("source"):
-        links += link_cell(package["source"], "Source code")
-    links += link_cell(root + "index.html#install", "Add the %s source" % repo.get("name", "kerthmfy"), "web-only")
-    sections.append(group(links, label="Links"))
+    parts.append(back_link(root + "index.html", "All packages"))
+    if minimum_os:
+        parts.append(COMPAT_SCRIPT)
 
-    body = """<main class="wrap">
-  %(head)s
-
-  %(sections)s
-</main>""" % {"head": head, "sections": "\n\n  ".join(sections)}
-
-    return page_shell(
-        repo,
-        "%s %s — %s" % (metadata.get("Name", slug), metadata.get("Version", ""), repo.get("name", "kerthmfy")),
-        (paragraphs or [repo.get("tagline", "")])[0],
-        root,
-        site_url(repo, "p/%s/" % slug),
-        body,
-        back=(root + "index.html", "Packages"),
+    return depiction_shell(
+        "%s %s — %s" % (name, version, repo.get("name", "kerthmfy")),
+        "\n".join(parts),
+        min_os=minimum_os,
+        canonical=site_url(repo, "p/%s/" % slug),
     )
+
+
+def changelog_page(repo, package, metadata):
+    """Every changelog entry, newest first."""
+    name = metadata.get("Name", package.get("slug", ""))
+    body = "<h2>Changelog</h2>\n" + "\n".join(changelog_box(e) for e in package.get("changelog", []))
+    body += "\n" + back_link("../", name)
+    return depiction_shell("%s changelog" % name, body)
+
+
+def screenshots_page(repo, package, metadata):
+    """Screenshots, kept off the main depiction so it loads fast."""
+    name = metadata.get("Name", package.get("slug", ""))
+    shots = "".join(
+        '<img class="shot" src="../../../%s" alt="%s screenshot %d">' % (escape(src), escape(name), i + 1)
+        for i, src in enumerate(package.get("screenshots", []))
+    )
+    body = "<h2>Screenshots</h2>\n" + shots + "\n" + back_link("../", name)
+    return depiction_shell("%s screenshots" % name, body)
+
+
+def app_install_url(repo, package):
+    """itms-services link that installs the app from the generated manifest."""
+    manifest_url = site_url(repo, "p/%s/install/manifest.plist" % package.get("slug", ""))
+    return "itms-services://?action=download-manifest&url=" + quote(manifest_url, safe="")
+
+
+def app_install_page(repo, package, metadata):
+    """A page that installs the original app the package needs.
+
+    The app itself is never hosted here: `ipa_url` points at an existing
+    public copy, and this repo serves only the install manifest for it.
+    """
+    app = package["app_install"]
+    name = metadata.get("Name", package.get("slug", ""))
+    notes = "".join("<p>%s</p>" % escape(n) for n in app.get("notes", []))
+    body = [
+        "<h2>%s</h2>" % escape(app.get("title", "Install the app")),
+        '<div class="box dashed">%s</div>' % notes if notes else "",
+        depiction_row(app_install_url(repo, package), "Install %s %s" % (app["name"], app["version"]),
+                      "Tap, then confirm Install"),
+    ]
+    if app.get("source_url"):
+        body.append(depiction_row(app["source_url"], "Where the app comes from", app.get("source_name", "")))
+    body.append(back_link("../", name))
+    return depiction_shell(app.get("title", "Install the app"), "\n".join(body))
+
+
+def app_install_manifest(package):
+    """The plist that itms-services reads to download and install the IPA."""
+    app = package["app_install"]
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>items</key>
+  <array>
+    <dict>
+      <key>assets</key>
+      <array>
+        <dict>
+          <key>kind</key>
+          <string>software-package</string>
+          <key>url</key>
+          <string>%(ipa)s</string>
+        </dict>
+      </array>
+      <key>metadata</key>
+      <dict>
+        <key>bundle-identifier</key>
+        <string>%(bundle)s</string>
+        <key>bundle-version</key>
+        <string>%(version)s</string>
+        <key>kind</key>
+        <string>software</string>
+        <key>title</key>
+        <string>%(name)s</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>
+""" % {
+        "ipa": escape(app["ipa_url"]),
+        "bundle": escape(app["bundle_id"]),
+        "version": escape(app["version"]),
+        "name": escape(app["name"]),
+    }
 
 
 def not_found_page(repo):
@@ -524,8 +706,26 @@ def write_site(repo_root):
     manifest_ids = {
         package.get("package", "") for package in manifest.get("packages", [])
     }
+    # A transitional package keeps an old package ID alive just long enough to
+    # move existing installs to the new ID: it is empty and depends on the new
+    # package. It is listed in the manifest's "transitional" array, has no page
+    # of its own, and must point at a package the catalog does list.
+    transitional = {}
+    for entry in manifest.get("transitional", []):
+        old_id, new_id = entry.get("package", ""), entry.get("moved_to", "")
+        if new_id not in manifest_ids:
+            raise ValueError(
+                "transitional package %s moves to %s, which is not in %s"
+                % (old_id, new_id, manifest_path)
+            )
+        stanza = published.get(old_id)
+        if stanza is not None and new_id not in stanza.get("Depends", ""):
+            raise ValueError(
+                "transitional package %s must depend on %s" % (old_id, new_id)
+            )
+        transitional[old_id] = new_id
     for package_id in published:
-        if package_id not in manifest_ids:
+        if package_id not in manifest_ids and package_id not in transitional:
             raise ValueError(
                 "package %s is in %s but missing from %s; add a manifest entry"
                 % (package_id, packages_path, manifest_path)
@@ -574,6 +774,23 @@ def write_site(repo_root):
             package_page(manifest.get("repo", {}), package, published[package["package"]]),
             encoding="utf-8",
         )
+        metadata = published[package["package"]]
+        subpages = []
+        if len(package.get("changelog", [])) > 1:
+            subpages.append(("changelog", changelog_page))
+        if package.get("screenshots"):
+            subpages.append(("screenshots", screenshots_page))
+        if package.get("app_install"):
+            subpages.append(("install", app_install_page))
+            (page_dir / "install").mkdir(parents=True, exist_ok=True)
+            (page_dir / "install" / "manifest.plist").write_text(
+                app_install_manifest(package), encoding="utf-8"
+            )
+        for name, render in subpages:
+            (page_dir / name).mkdir(parents=True, exist_ok=True)
+            (page_dir / name / "index.html").write_text(
+                render(manifest.get("repo", {}), package, metadata), encoding="utf-8"
+            )
 
 
 def main(argv=None):

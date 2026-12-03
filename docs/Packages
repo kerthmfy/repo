@@ -1,14 +1,68 @@
 Package: com.kerth.imdbrevival
-Version: 1.8.1
+Version: 1.8.2
+Architecture: iphoneos-arm
+Maintainer: kerthmfy
+Depends: dev.kerthmfy.imdbrevival
+Filename: debs/com.kerth.imdbrevival_1.8.2_iphoneos-arm.deb
+Size: 880
+MD5sum: 5a9e6fbe5f5a3c6ba6a00097919d55ef
+SHA1: 5e25b5d80df454e6f7514dd33fe37428ca9cbc5d
+SHA256: 46e1c9a0c73586f72598b4c2e91e23c885750e6efdade5956d609e5675be7a91
+Section: Tweaks
+Priority: optional
+Description: Transitional package. IMDb Revival now installs as dev.kerthmfy.imdbrevival; this package pulls it in and can be removed afterwards.
+Author: kerthmfy
+Depiction: https://kerthmfy.github.io/repo/p/imdb-revival/
+Icon: https://kerthmfy.github.io/repo/assets/icons/imdb-revival.png
+Name: IMDb Revival (moved)
+
+Package: com.kerth.ugrevival
+Version: 1.0.2
+Architecture: iphoneos-arm
+Maintainer: kerthmfy
+Depends: dev.kerthmfy.ugrevived
+Filename: debs/com.kerth.ugrevival_1.0.2_iphoneos-arm.deb
+Size: 678
+MD5sum: 071de20be50adcf96a8012854f247abc
+SHA1: c1eed87425b81c21f6087a8aff5b4fb484319566
+SHA256: c8204a5a03e14b462ae2f501d0b8a432df2b127e683acdb4ea17fea7ec3d423d
+Section: Tweaks
+Priority: optional
+Description: Transitional package. UG Revived now installs as dev.kerthmfy.ugrevived; this package pulls it in and can be removed afterwards.
+Author: kerthmfy
+Depiction: https://kerthmfy.github.io/repo/p/ug-revived/
+Icon: https://kerthmfy.github.io/repo/assets/icons/ug-revived.png
+Name: UG Revived (moved)
+
+Package: com.kerthmfy.marquee.app
+Version: 1.0.6
+Architecture: iphoneos-arm
+Maintainer: kerthmfy
+Depends: dev.kerthmfy.marquee
+Filename: debs/com.kerthmfy.marquee.app_1.0.6_iphoneos-arm.deb
+Size: 678
+MD5sum: 01b0f446e53a34a68349ac1b4c39dc4d
+SHA1: b47f74fcc38d6983d7c2c2ec909ada12459fdff7
+SHA256: 8aa70e0cd54a0d0356692d81b8f22fad44997f7ed25a5db8e88ec00e118b7031
+Section: Entertainment
+Priority: optional
+Description: Transitional package. Marquee now installs as dev.kerthmfy.marquee; this package pulls it in and can be removed afterwards.
+Author: kerthmfy
+Depiction: https://kerthmfy.github.io/repo/p/marquee/
+Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png
+Name: Marquee (moved)
+
+Package: dev.kerthmfy.imdbrevival
+Version: 1.8.2
 Architecture: iphoneos-arm
 Maintainer: kerthfyadao
-Installed-Size: 648
 Depends: mobilesubstrate, com.skyglow.tlsfix, preferenceloader
-Filename: debs/com.kerth.imdbrevival_1.8.1_iphoneos-arm.deb
-Size: 173134
-MD5sum: 385ae48a5e6e21020fc8f14e6b24d3cd
-SHA1: f2f57af72681890eb1e7e5b7a02bec9013f18401
-SHA256: a28994027c2146b8c744354c4af3e939cba2facea019c5565923598a9d54883b
+Replaces: com.kerth.imdbrevival (<< 1.8.2)
+Filename: debs/dev.kerthmfy.imdbrevival_1.8.2_iphoneos-arm.deb
+Size: 173146
+MD5sum: 5aa9788658573a968211c9d66b0f4d80
+SHA1: 0e95031d7b56e35a07953a085d9b0b2c425b5aeb
+SHA256: aeb4f31e7a83bc1732015a34efb679935c35668d576c8556eea19a7620965b80
 Section: Tweaks
 Priority: optional
 Homepage: https://github.com/kerthmfy/imdb-revival
@@ -19,17 +73,17 @@ Depiction: https://kerthmfy.github.io/repo/p/imdb-revival/
 Icon: https://kerthmfy.github.io/repo/assets/icons/imdb-revival.png
 Name: IMDb Revival
 
-Package: com.kerthmfy.marquee.app
-Version: 1.0.5
+Package: dev.kerthmfy.marquee
+Version: 1.0.6
 Architecture: iphoneos-arm
 Maintainer: kerthmfy
-Installed-Size: 2748
 Depends: firmware (>= 6.0)
-Filename: debs/com.kerthmfy.marquee.app_1.0.5_iphoneos-arm.deb
-Size: 1974650
-MD5sum: 24ff7e771e93c4960df63b2440c0120a
-SHA1: 3181393d39308f9ed85f36da19a832ae5746499f
-SHA256: c28167d2a556a4b4d90dfced084d7aebaf48db0abc2430f17dd92b5c50c5f94f
+Replaces: com.kerthmfy.marquee.app (<< 1.0.6)
+Filename: debs/dev.kerthmfy.marquee_1.0.6_iphoneos-arm.deb
+Size: 1974434
+MD5sum: e6abce6870769e059b80b351778e7ef6
+SHA1: 59ffa370e280f04a531f03d013b453b9608b9c9d
+SHA256: 5f0f64d92469ba408483071feb75f6027e0cbe9be5cdd284ec3bfb23863adb96
 Section: Entertainment
 Priority: optional
 Homepage: https://github.com/kerthmfy/Marquee-ios6
@@ -39,4 +93,26 @@ Author: kerthmfy
 Depiction: https://kerthmfy.github.io/repo/p/marquee/
 Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png
 Name: Marquee
+
+Package: dev.kerthmfy.ugrevived
+Version: 1.0.1
+Architecture: iphoneos-arm
+Maintainer: kerthmfy
+Installed-Size: 440
+Depends: mobilesubstrate, com.skyglow.tlsfix
+Replaces: com.kerth.ugrevival (<< 1.0.2)
+Filename: debs/dev.kerthmfy.ugrevived_1.0.1_iphoneos-arm.deb
+Size: 78316
+MD5sum: bb03cdc51cf5d6b3baa7d89c100611ad
+SHA1: 0388afb7b141fce520d7a5c1194c8a799c0830cc
+SHA256: cd6d798714dcf924b05a0b8c75c923e7155b19f0d4075a4bdb23db53db158fa3
+Section: Tweaks
+Priority: optional
+Homepage: https://github.com/kerthmfy/ug-revived
+Description: Brings the Ultimate Guitar Tabs 2.1.0 app back to life on iOS 6 (iPad and iPhone): search with live suggestions, tabs and chords with diagrams and transpose, Top 100, tab packs, news and the guitar tools, fetched live from Ultimate Guitar's public pages. Needs the Ultimate Guitar Tabs 2.1.0 app. Not affiliated with Ultimate Guitar.
+Tag: purpose::extension
+Author: kerthmfy
+Depiction: https://kerthmfy.github.io/repo/p/ug-revived/
+Icon: https://kerthmfy.github.io/repo/assets/icons/ug-revived.png
+Name: UG Revived
 

@@ -195,8 +195,10 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn(
             'href="../../debs/com.kerthmfy.marquee.app_1.0_iphoneos-arm.deb"', page
         )
+        self.assertIn('href="screenshots/"', page)
+        shots = self.read("docs/p/marquee/screenshots/index.html")
         self.assertIn(
-            'src="../../assets/screenshots/marquee/attachment-2.png"', page
+            'src="../../../assets/screenshots/marquee/attachment-2.png"', shots
         )
         self.assertIn("1.2 MB", page)
         self.assertIn("firmware (&gt;= 6.0)", page)
@@ -254,9 +256,9 @@ class BuildSiteTests(unittest.TestCase):
 
         self.assertIn(build_site.CYDIA_DETECT, page)
         self.assertLess(page.index(build_site.CYDIA_DETECT), page.index("<title>"))
-        self.assertIn('class="app-buttons web-only"', page)
-        self.assertIn('class="bar-btn bar-back" href="../../index.html"', page)
-        self.assertIn(".cydia .web-only", (ROOT / "site" / "styles.css").read_text(encoding="utf-8"))
+        self.assertIn('class="head web-only"', page)
+        self.assertIn('class="note web-only"><a href="../../index.html"', page)
+        self.assertIn(".cydia .web-only{display:none}", page)
 
     def test_changelog_entries_split_version_from_text(self):
         self.assertEqual(("1.0", "Initial."), build_site.split_changelog_entry("1.0 \u2014 Initial."))
@@ -265,7 +267,7 @@ class BuildSiteTests(unittest.TestCase):
         build_site.write_site(self.root)
 
         page = self.read("docs/p/marquee/index.html")
-        self.assertIn('<span class="change-version">1.0</span><p>Initial public release.</p>', page)
+        self.assertIn('<div class="ver">Version 1.0</div><p>Initial public release.</p>', page)
 
     def test_matching_depiction_and_icon_urls_build(self):
         self.write_packages(
@@ -313,6 +315,109 @@ class BuildSiteTests(unittest.TestCase):
         build_site.write_site(self.root)
 
         self.assertIn('<a class="masthead-logo" href="https://example.test/me/"', self.read("docs/index.html"))
+
+    def test_package_page_is_self_contained_for_cydia(self):
+        build_site.write_site(self.root)
+
+        page = self.read("docs/p/marquee/index.html")
+
+        # One request in Cydia: inline styles, no script file, no <img>; the
+        # icon is a background on a web-only element that Cydia never shows.
+        self.assertIn("<style>", page)
+        self.assertNotIn('rel="stylesheet"', page)
+        self.assertNotIn("<script src=", page)
+        self.assertNotIn("<img", page)
+        self.assertIn("background-image:url('../../assets/icons/marquee.png')", page)
+        self.assertIn('id="compat-ok"', page)
+        self.assertIn('data-min="6.0"', page)
+
+    def test_full_changelog_moves_to_a_sub_page(self):
+        self.manifest["packages"][0]["changelog"] = ["1.1 — Newer.", "1.0 — Initial public release."]
+        self.write_manifest()
+
+        build_site.write_site(self.root)
+
+        page = self.read("docs/p/marquee/index.html")
+        self.assertIn("Newer.", page)
+        self.assertNotIn("Initial public release.", page)
+        self.assertIn('href="changelog/"', page)
+        self.assertIn("Initial public release.", self.read("docs/p/marquee/changelog/index.html"))
+
+    def test_single_changelog_entry_has_no_sub_page(self):
+        build_site.write_site(self.root)
+
+        self.assertFalse((self.root / "docs" / "p" / "marquee" / "changelog").exists())
+
+    def test_app_install_page_and_manifest(self):
+        self.manifest["packages"][0]["app_install"] = {
+            "title": "Install the app",
+            "name": "Example App",
+            "version": "2.1.0",
+            "bundle_id": "com.example.app",
+            "ipa_url": "https://archive.example/app.ipa?a=1&b=2",
+            "notes": ["AppSync is required."],
+        }
+        self.write_manifest()
+
+        build_site.write_site(self.root)
+
+        page = self.read("docs/p/marquee/install/index.html")
+        self.assertIn(
+            "itms-services://?action=download-manifest&amp;url="
+            "https%3A%2F%2Fkerthmfy.github.io%2Frepo%2Fp%2Fmarquee%2Finstall%2Fmanifest.plist",
+            page,
+        )
+        self.assertIn("AppSync is required.", page)
+        plist = self.read("docs/p/marquee/install/manifest.plist")
+        self.assertIn("<string>https://archive.example/app.ipa?a=1&amp;b=2</string>", plist)
+        self.assertIn("<string>com.example.app</string>", plist)
+        self.assertIn("<string>2.1.0</string>", plist)
+        self.assertIn('href="install/"', self.read("docs/p/marquee/index.html"))
+
+    def test_transitional_package_is_allowed_but_not_listed(self):
+        self.manifest["transitional"] = [
+            {"package": "com.example.old", "moved_to": "com.kerthmfy.marquee.app"}
+        ]
+        self.write_manifest()
+        self.write_packages(
+            PACKAGES_TEXT
+            + "\n"
+            + "Package: com.example.old\n"
+            "Name: Marquee (moved)\n"
+            "Version: 1.1\n"
+            "Depends: com.kerthmfy.marquee.app\n"
+        )
+
+        build_site.write_site(self.root)
+
+        index = self.read("docs/index.html")
+        self.assertNotIn("Marquee (moved)", index)
+        self.assertFalse((self.root / "docs" / "p" / "old").exists())
+
+    def test_transitional_package_must_depend_on_its_new_id(self):
+        self.manifest["transitional"] = [
+            {"package": "com.example.old", "moved_to": "com.kerthmfy.marquee.app"}
+        ]
+        self.write_manifest()
+        self.write_packages(
+            PACKAGES_TEXT + "\n" + "Package: com.example.old\nVersion: 1.1\n"
+        )
+
+        with self.assertRaises(ValueError) as caught:
+            build_site.write_site(self.root)
+
+        self.assertIn("must depend on com.kerthmfy.marquee.app", str(caught.exception))
+
+    def test_transitional_package_must_move_to_a_listed_package(self):
+        self.manifest["transitional"] = [
+            {"package": "com.example.old", "moved_to": "com.example.missing"}
+        ]
+        self.write_manifest()
+
+        with self.assertRaises(ValueError) as caught:
+            build_site.write_site(self.root)
+
+        self.assertIn("com.example.missing", str(caught.exception))
 
     def test_real_stylesheet_is_ios6_safe_and_displays_main(self):
         css = (ROOT / "site" / "styles.css").read_text(encoding="utf-8")

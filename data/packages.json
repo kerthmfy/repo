@@ -10,7 +10,7 @@
   "packages": [
     {
       "slug": "marquee",
-      "package": "com.kerthmfy.marquee.app",
+      "package": "dev.kerthmfy.marquee",
       "tag": "Simkl client",
       "description": [
         "A standalone, native Simkl client for iOS 6.",
@@ -26,6 +26,7 @@
       ],
       "source": "https://github.com/kerthmfy/Marquee-ios6",
       "changelog": [
+        "1.0.6 — Package ID is now dev.kerthmfy.marquee; existing installs move over automatically.",
         "1.0.5 — Simplified app icon: bigger, heavier type inside a wider inner rule, so it reads at home-screen size.",
         "1.0.4 — Icon rebuilt from the SVG master; the Cydia page shows the rounded icon.",
         "1.0.3 — iPad section headers line up with the card column; a sync no longer drops the library.",
@@ -36,8 +37,42 @@
       "featured": true
     },
     {
+      "slug": "ug-revived",
+      "package": "dev.kerthmfy.ugrevived",
+      "tag": "Ultimate Guitar 2.1.0 tweak",
+      "description": [
+        "Brings the Ultimate Guitar Tabs 2.1.0 app back to life on iOS 6, on iPad and iPhone.",
+        "Search with live suggestions and artist pages, tabs and chords with diagrams and transpose, Top 100, Random, tab packs, What's new, favorites and the guitar tools, all fetched live from Ultimate Guitar's public pages. Tools pack, Guitar Tools and Tab Pro are unlocked. On iPad the app gets a native layout in portrait and landscape.",
+        "Needs the Ultimate Guitar Tabs 2.1.0 app, which can be installed from this page (AppSync required). For the iPad layout, set UIDeviceFamily to [1, 2] in the app's Info.plist and reinstall it. Not affiliated with Ultimate Guitar."
+      ],
+      "minimum_os": "6.0",
+      "icon": "assets/icons/ug-revived.png",
+      "screenshots": [],
+      "source": "https://github.com/kerthmfy/ug-revived",
+      "changelog": [
+        "1.0.1 — Available from this source as dev.kerthmfy.ugrevived; TLSFix is installed along with it.",
+        "1.0.0 — Initial release."
+      ],
+      "featured": false,
+      "app_install": {
+        "title": "Install Ultimate Guitar on device",
+        "subtitle": "Ultimate Guitar Tabs 2.1.0, from archive.org",
+        "name": "Ultimate Guitar Tabs",
+        "version": "2.1.0",
+        "bundle_id": "com.ultimateguitar.tabs100",
+        "ipa_url": "https://archive.org/download/Ultimate_Guitar_Tabs_2.1.0_ios_3.1.2/Ultimate_Guitar_Tabs_2.1.0_ios_3.1.2.ipa",
+        "source_name": "archive.org",
+        "source_url": "https://archive.org/details/Ultimate_Guitar_Tabs_2.1.0_ios_3.1.2",
+        "notes": [
+          "AppSync is required to install from this page.",
+          "This installs Ultimate Guitar Tabs 2.1.0, the version UG Revived works with, from its public copy on archive.org. Nothing is hosted here.",
+          "After it installs, open the app once. UG Revived does the rest."
+        ]
+      }
+    },
+    {
       "slug": "imdb-revival",
-      "package": "com.kerth.imdbrevival",
+      "package": "dev.kerthmfy.imdbrevival",
       "tag": "IMDb 3.4.2 tweak",
       "description": [
         "Brings the IMDb 3.4.2 app back to life on iOS 6, on iPad and iPhone.",
@@ -49,6 +84,7 @@
       "screenshots": [],
       "source": "https://github.com/kerthmfy/imdb-revival",
       "changelog": [
+        "1.8.2 — Package ID is now dev.kerthmfy.imdbrevival; existing installs move over automatically.",
         "1.8.1 — iPhone support; Simkl sync works without a developer account; whole library imports on first launch; Cast & Crew with director and writer pages.",
         "1.7.0 — Check-ins and Simkl watch history.",
         "1.6.0 — Watchlist, synced with Simkl's Plan to Watch.",
@@ -56,6 +92,20 @@
         "1.4.0 — TV episode guides."
       ],
       "featured": false
+    }
+  ],
+  "transitional": [
+    {
+      "package": "com.kerthmfy.marquee.app",
+      "moved_to": "dev.kerthmfy.marquee"
+    },
+    {
+      "package": "com.kerth.imdbrevival",
+      "moved_to": "dev.kerthmfy.imdbrevival"
+    },
+    {
+      "package": "com.kerth.ugrevival",
+      "moved_to": "dev.kerthmfy.ugrevived"
     }
   ]
 }

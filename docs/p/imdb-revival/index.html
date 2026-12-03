@@ -2,56 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="format-detection" content="telephone=no">
 <script>if(/Cydia\//.test(navigator.userAgent)){document.documentElement.className+=' cydia';}</script>
-<title>IMDb Revival 1.8.1 — kerthmfy</title>
-<meta name="description" content="Brings the IMDb 3.4.2 app back to life on iOS 6, on iPad and iPhone.">
+<title>IMDb Revival 1.8.2 — kerthmfy</title>
 <link rel="canonical" href="https://kerthmfy.github.io/repo/p/imdb-revival/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="kerthmfy">
-<meta property="og:title" content="IMDb Revival 1.8.1 — kerthmfy">
-<meta property="og:description" content="Brings the IMDb 3.4.2 app back to life on iOS 6, on iPad and iPhone.">
-<meta property="og:url" content="https://kerthmfy.github.io/repo/p/imdb-revival/">
-<meta property="og:image" content="https://kerthmfy.github.io/repo/assets/og.png">
-<link rel="icon" type="image/png" href="../../favicon.png">
-<link rel="apple-touch-icon" href="../../CydiaIcon.png">
-<link rel="stylesheet" href="../../assets/styles.css">
+<style>html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0 0 24px;font:15px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;
+background:#d6dbe3 -webkit-repeating-linear-gradient(left,#d6dbe3 0,#d6dbe3 5px,#cfd5de 5px,#cfd5de 7px);}
+a{color:#2a5db0;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto;padding:6px 9px 0}
+.box{display:block;background:#fff;border:1px solid #a9adb3;border-radius:9px;padding:9px 12px;margin:9px 0;
+-webkit-box-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.box p{margin:0 0 8px}.box p:last-child{margin-bottom:0}
+.dashed{background:#eef0f3;border:1px dashed #9ea3aa}
+.ok{background:#e1f5d9;border-color:#9bc48d;font-size:18px;font-weight:bold;padding:12px}
+.bad{background:#f8dcdc;border-color:#d28d8d;font-size:16px;font-weight:bold;padding:12px}
+.mark{display:inline-block;width:28px;height:28px;margin:-4px 10px -6px 0;border-radius:14px;text-align:center;
+font:bold 20px/28px Helvetica,Arial,sans-serif;color:#fff}
+.ok .mark{background:#3aa52c}.bad .mark{background:#c23a3a}
+.compat{display:none}
+.note{margin:6px 0 2px;text-align:center;font-size:12px;color:#333;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+h2{margin:18px 10px 0;font-size:19px;color:#4c566c;text-shadow:0 1px 0 #fff}
+.ver{font-weight:bold;padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed #b5b9bf}
+.row{position:relative;font-size:17px;font-weight:bold;color:#000;padding:13px 34px 13px 12px}
+.row:after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-5px;
+border-top:3px solid #7f7f7f;border-right:3px solid #7f7f7f;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.row small{display:block;font-size:13px;font-weight:normal;color:#555}
+.kv{display:block;overflow:hidden;padding:3px 0}
+.kv b{float:left}.kv span{float:right;color:#385487;text-align:right;max-width:65%}
+.head{overflow:hidden;padding:14px 4px 4px}
+.icon{float:left;width:72px;height:72px;margin-right:12px;border-radius:14px;background-size:72px 72px;
+-webkit-box-shadow:0 1px 3px rgba(0,0,0,.4);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.head h1{margin:6px 0 2px;font-size:22px}.head p{margin:0;color:#444}
+.btns{margin:10px 0 0}
+.btn{display:inline-block;padding:7px 14px;margin:0 6px 6px 0;border-radius:6px;color:#fff;font-weight:bold;
+border:1px solid rgba(0,0,0,.35);background:#2d6fd2}
+.btn.green{background:#3d9a30}
+.shot{display:block;max-width:100%;margin:10px auto;border-radius:6px}
+.mono{font-family:Menlo,Courier,monospace;font-size:12px}
+.cydia .web-only{display:none}</style>
 </head>
-<body>
-<header class="navbar">
-  <div class="navbar-inner">
-    <a class="bar-btn bar-back" href="../../index.html">Packages</a>
-    <a class="navbar-title" href="../../index.html">kerthmfy</a>
-    <a class="bar-btn bar-right" href="https://github.com/kerthmfy/repo">GitHub</a>
-  </div>
-</header>
-<main class="wrap">
-  <section class="app-head">
-    <img class="app-icon app-icon-lg" src="../../assets/icons/imdb-revival.png" alt="IMDb Revival icon" width="96" height="96">
-    <div class="app-head-body">
-      <h1>IMDb Revival</h1>
-      <p class="app-tag">IMDb 3.4.2 tweak</p>
-      <p class="app-meta">Version 1.8.1 &middot; 169 KB &middot; iOS 6.0+</p>
-      <p class="app-buttons web-only">
-        <a class="btn btn-green" href="cydia://url/https://cydia.saurik.com/api/share#?source=https%3A%2F%2Fkerthmfy.github.io%2Frepo%2F">Add to Cydia</a>
-        <a class="btn btn-blue" href="../../debs/com.kerth.imdbrevival_1.8.1_iphoneos-arm.deb">Download .deb</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="group-section"><h2 class="group-label">Description</h2>
-<div class="group"><div class="cell prose"><p>Brings the IMDb 3.4.2 app back to life on iOS 6, on iPad and iPhone.</p><p>Home screen, title and actor pages, photos, cast and crew, genres and charts come from TMDB and OMDb. Ratings, watchlist and check-ins sync both ways with Simkl, and your Letterboxd diary ratings and reviews come in too.</p><p>Needs the IMDb 3.4.2 app and free OMDb and TMDB API keys, entered in Settings &gt; IMDb Revival. Uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with IMDb.</p></div></div></section>
-
-  <section class="group-section"><h2 class="group-label">Version history</h2>
-<div class="group"><div class="cell cell-change"><span class="change-version">1.8.1</span><p>iPhone support; Simkl sync works without a developer account; whole library imports on first launch; Cast &amp; Crew with director and writer pages.</p></div><div class="cell cell-change"><span class="change-version">1.7.0</span><p>Check-ins and Simkl watch history.</p></div><div class="cell cell-change"><span class="change-version">1.6.0</span><p>Watchlist, synced with Simkl&#x27;s Plan to Watch.</p></div><div class="cell cell-change"><span class="change-version">1.5.0</span><p>Simkl ratings sync.</p></div><div class="cell cell-change"><span class="change-version">1.4.0</span><p>TV episode guides.</p></div></div></section>
-
-  <section class="group-section"><h2 class="group-label">Information</h2>
-<div class="group"><div class="cell cell-value"><span class="cell-label">Package</span><span class="cell-detail"><span class="mono">com.kerth.imdbrevival</span></span></div><div class="cell cell-value"><span class="cell-label">Version</span><span class="cell-detail">1.8.1</span></div><div class="cell cell-value"><span class="cell-label">Section</span><span class="cell-detail">Tweaks</span></div><div class="cell cell-value"><span class="cell-label">Size</span><span class="cell-detail">169 KB</span></div><div class="cell cell-value"><span class="cell-label">Requires</span><span class="cell-detail">mobilesubstrate, com.skyglow.tlsfix, preferenceloader</span></div><div class="cell cell-value"><span class="cell-label">Developer</span><span class="cell-detail">kerthfyadao</span></div></div></section>
-
-  <section class="group-section"><h2 class="group-label">Links</h2>
-<div class="group"><a class="cell cell-link" href="https://github.com/kerthmfy/imdb-revival">Source code</a><a class="cell cell-link web-only" href="../../index.html#install">Add the kerthmfy source</a></div></section>
-</main>
-<script src="../../assets/app.js"></script>
+<body data-min="6.0">
+<div class="wrap">
+<div class="head web-only">
+<div class="icon" style="background-image:url('../../assets/icons/imdb-revival.png')"></div>
+<h1>IMDb Revival</h1>
+<p>IMDb 3.4.2 tweak</p>
+<p>Version 1.8.2 &middot; 169 KB</p>
+<p class="btns"><a class="btn green" href="cydia://url/https://cydia.saurik.com/api/share#?source=https%3A%2F%2Fkerthmfy.github.io%2Frepo%2F">Add to Cydia</a><a class="btn" href="../../debs/dev.kerthmfy.imdbrevival_1.8.2_iphoneos-arm.deb">Download .deb</a></p>
+</div>
+<div class="box ok compat" id="compat-ok"><span class="mark">&#10003;</span>Your device is compatible!</div><div class="box bad compat" id="compat-bad"><span class="mark">!</span>Requires iOS 6.0 or later</div>
+<p class="note">Full changelog can be found below</p>
+<h2>Description</h2>
+<div class="box dashed"><p>Brings the IMDb 3.4.2 app back to life on iOS 6, on iPad and iPhone.</p><p>Home screen, title and actor pages, photos, cast and crew, genres and charts come from TMDB and OMDb. Ratings, watchlist and check-ins sync both ways with Simkl, and your Letterboxd diary ratings and reviews come in too.</p><p>Needs the IMDb 3.4.2 app and free OMDb and TMDB API keys, entered in Settings &gt; IMDb Revival. Uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with IMDb.</p></div>
+<h2>Changelog</h2>
+<div class="box"><div class="ver">Version 1.8.2</div><p>Package ID is now dev.kerthmfy.imdbrevival; existing installs move over automatically.</p></div>
+<a class="box row" href="changelog/">View full changelog</a>
+<a class="box row" href="https://github.com/kerthmfy/imdb-revival">Source code<small>GitHub</small></a>
+<h2>Information</h2>
+<div class="box"><div class="kv"><b>Version</b><span>1.8.2</span></div><div class="kv"><b>Size</b><span>169 KB</span></div><div class="kv"><b>Requires</b><span>mobilesubstrate, com.skyglow.tlsfix, preferenceloader</span></div><div class="kv"><b>Developer</b><span>kerthfyadao</span></div><div class="kv"><b>Package</b><span><span class="mono">dev.kerthmfy.imdbrevival</span></span></div></div>
+<p class="note web-only"><a href="../../index.html">&lsaquo; All packages</a></p>
+<script>(function(){var m=/OS (\d+)_(\d+)/.exec(navigator.userAgent),n=document.body.getAttribute('data-min').split('.');
+if(!m)return;var ok=+m[1]>+n[0]||(+m[1]==+n[0]&&+m[2]>=+(n[1]||0));
+document.getElementById(ok?'compat-ok':'compat-bad').style.display='block';})();</script>
+</div>
 </body>
 </html>
