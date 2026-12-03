@@ -50,6 +50,7 @@
       "screenshots": [],
       "source": "https://github.com/kerthmfy/ug-revived",
       "changelog": [
+        "1.1.2 — UG Revived now has a page in Settings: nothing to configure, just a thank-you.",
         "1.1.1 — The first-launch tour fits: Skip and Next are no longer cut off on iPhone, and the tour turns with the iPad.",
         "1.1.0 — Native iPad mode without editing the app: the iPhone-only 2.1.0 app now opens full screen in its iPad layout. Restart SpringBoard after installing.",
         "1.0.1 — Available from this source as dev.kerthmfy.ugrevived; TLSFix is installed along with it.",
