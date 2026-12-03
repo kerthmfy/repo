@@ -41,17 +41,17 @@ Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png
 Name: Marquee
 
 Package: dev.kerthmfy.ugrevived
-Version: 1.1.0
+Version: 1.1.1
 Architecture: iphoneos-arm
 Maintainer: kerthmfy
 Installed-Size: 496
 Depends: mobilesubstrate, com.skyglow.tlsfix
 Replaces: com.kerth.ugrevival (<< 1.0.2)
-Filename: debs/dev.kerthmfy.ugrevived_1.1.0_iphoneos-arm.deb
-Size: 79874
-MD5sum: d2aea3f41e210e5d563f851562b1f5c6
-SHA1: 89c3479cdfb939f7bbab5ecd5beac77b70c4f940
-SHA256: e16972df42a3bdc692d34efd800cf0b9c903ce8ec9a7766f1dedafebeafbc88c
+Filename: debs/dev.kerthmfy.ugrevived_1.1.1_iphoneos-arm.deb
+Size: 80272
+MD5sum: c1683e6744da41e714f7b16f5111b797
+SHA1: 67a7ada9e78ec4c11709416196dab27d1305b0f6
+SHA256: f4c42623873c44b0bcfc79ad642df963bc5707d8e49e766a9b12ab72ba0e4f4e
 Section: Tweaks
 Priority: optional
 Homepage: https://github.com/kerthmfy/ug-revived
