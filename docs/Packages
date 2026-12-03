@@ -20,16 +20,17 @@ Icon: https://kerthmfy.github.io/repo/assets/icons/imdb-revival.png
 Name: IMDb Revival
 
 Package: dev.kerthmfy.marquee
-Version: 1.0.6
+Version: 1.0.7
 Architecture: iphoneos-arm
 Maintainer: kerthmfy
+Installed-Size: 2752
 Depends: firmware (>= 6.0)
 Replaces: com.kerthmfy.marquee.app (<< 1.0.6)
-Filename: debs/dev.kerthmfy.marquee_1.0.6_iphoneos-arm.deb
-Size: 1974434
-MD5sum: e6abce6870769e059b80b351778e7ef6
-SHA1: 59ffa370e280f04a531f03d013b453b9608b9c9d
-SHA256: 5f0f64d92469ba408483071feb75f6027e0cbe9be5cdd284ec3bfb23863adb96
+Filename: debs/dev.kerthmfy.marquee_1.0.7_iphoneos-arm.deb
+Size: 1977500
+MD5sum: eb5e6f65765abb992ac3af9b3f8fcd7f
+SHA1: 5a834c336948486296684be1e8b70abafbcd8115
+SHA256: 83eb131ee61ab6837af941f6481b695f731391e79e18365060ea984db2849e5a
 Section: Entertainment
 Priority: optional
 Homepage: https://github.com/kerthmfy/Marquee-ios6
