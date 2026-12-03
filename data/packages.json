@@ -43,13 +43,14 @@
       "description": [
         "Brings the Ultimate Guitar Tabs 2.1.0 app back to life on iOS 6, on iPad and iPhone.",
         "Search with live suggestions and artist pages, tabs and chords with diagrams and transpose, Top 100, Random, tab packs, What's new, favorites and the guitar tools, all fetched live from Ultimate Guitar's public pages. Tools pack, Guitar Tools and Tab Pro are unlocked. On iPad the app gets a native layout in portrait and landscape.",
-        "Needs the Ultimate Guitar Tabs 2.1.0 app, which can be installed from this page (AppSync required). For the iPad layout, set UIDeviceFamily to [1, 2] in the app's Info.plist and reinstall it. Not affiliated with Ultimate Guitar."
+        "Needs the Ultimate Guitar Tabs 2.1.0 app, which can be installed from this page (AppSync required). On iPad it runs in iPad mode on its own; no Info.plist edits needed. Not affiliated with Ultimate Guitar."
       ],
       "minimum_os": "6.0",
       "icon": "assets/icons/ug-revived.png",
       "screenshots": [],
       "source": "https://github.com/kerthmfy/ug-revived",
       "changelog": [
+        "1.1.0 — Native iPad mode without editing the app: the iPhone-only 2.1.0 app now opens full screen in its iPad layout. Restart SpringBoard after installing.",
         "1.0.1 — Available from this source as dev.kerthmfy.ugrevived; TLSFix is installed along with it.",
         "1.0.0 — Initial release."
       ],
