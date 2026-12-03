@@ -26,6 +26,7 @@
       ],
       "source": "https://github.com/kerthmfy/Marquee-ios6",
       "changelog": [
+        "1.0.7 — The home screen icon now gets rounded corners on iOS 6.",
         "1.0.6 — Package ID is now dev.kerthmfy.marquee. If an older version is installed, install this one over it.",
         "1.0.5 — Simplified app icon: bigger, heavier type inside a wider inner rule, so it reads at home-screen size.",
         "1.0.4 — Icon rebuilt from the SVG master; the Cydia page shows the rounded icon.",
