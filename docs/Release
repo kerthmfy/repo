@@ -1,21 +1,21 @@
-Origin: kerthmfy
-Label: kerthmfy
+Origin: kerthmfy's repo
+Label: kerthmfy's repo
 Suite: stable
 Version: 1.0
 Codename: ios
 Architectures: iphoneos-arm
 Components: main
 Description: iOS 6 apps and tweaks by kerthmfy.
-Date: Thu, 03 Dec 2026 07:16:49 UTC
+Date: Thu, 03 Dec 2026 07:19:21 UTC
 MD5Sum:
  dde8f93c421e200c0244ba6d71d967a7 2882 Packages
  0e7e4d1c93bd5329380c41c09e28bf5e 1351 Packages.bz2
- 6dd14a5c5dabc81ddd851ab44ea301b1 1236 Packages.gz
+ e7e6f3e9ab1328b4904df7042fe001da 1236 Packages.gz
 SHA1:
  b02a42fab3694aba3e5ef6c6fe7c1ef2baad5ebc 2882 Packages
  48918a4350c1019b1c0ef40294b9bc395014a03c 1351 Packages.bz2
- 47faee2c932b782f909df96498585dc047a60604 1236 Packages.gz
+ 2dcac33369e21bc2d8b96190112678e5c536f98c 1236 Packages.gz
 SHA256:
  5458fc4f1963ae444b949ded60ab408ca8915238477a5aae2d6992206a011526 2882 Packages
  78a255aa6608d7471c4a70c6aa7b610b9fab25e9bc902d90baa2f454fccde738 1351 Packages.bz2
- 5770ae1c67b66adae759e904ecfecc6b23286b16bf0fbcca37f25c24ffe12c58 1236 Packages.gz
+ f24643695a38bd6595b901e30430e8cae8ace6364c2ca8efcae1ffda802ceb3d 1236 Packages.gz

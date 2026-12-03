@@ -144,8 +144,8 @@ digest_line() {
 }
 
 {
-  echo "Origin: kerthmfy"
-  echo "Label: kerthmfy"
+  echo "Origin: kerthmfy's repo"
+  echo "Label: kerthmfy's repo"
   echo "Suite: stable"
   echo "Version: 1.0"
   echo "Codename: ios"
