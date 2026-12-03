@@ -374,6 +374,22 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("<string>2.1.0</string>", plist)
         self.assertIn('href="install/"', self.read("docs/p/marquee/index.html"))
 
+    def test_app_install_page_with_links_only_has_no_manifest(self):
+        self.manifest["packages"][0]["app_install"] = {
+            "title": "Get the app",
+            "name": "Example App",
+            "version": "2.1.0",
+            "links": [{"title": "Open Veteris", "subtitle": "Search Example", "href": "veteris://"}],
+        }
+        self.write_manifest()
+
+        build_site.write_site(self.root)
+
+        page = self.read("docs/p/marquee/install/index.html")
+        self.assertIn('href="veteris://"', page)
+        self.assertNotIn("itms-services", page)
+        self.assertFalse((self.root / "docs" / "p" / "marquee" / "install" / "manifest.plist").exists())
+
     def test_transitional_package_is_allowed_but_not_listed(self):
         self.manifest["transitional"] = [
             {"package": "com.example.old", "moved_to": "com.kerthmfy.marquee.app"}

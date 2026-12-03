@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm
 Components: main
 Description: iOS 6 apps and tweaks by kerthmfy.
-Date: Thu, 03 Dec 2026 07:19:21 UTC
+Date: Thu, 03 Dec 2026 07:46:46 UTC
 MD5Sum:
  dde8f93c421e200c0244ba6d71d967a7 2882 Packages
  0e7e4d1c93bd5329380c41c09e28bf5e 1351 Packages.bz2
- e7e6f3e9ab1328b4904df7042fe001da 1236 Packages.gz
+ 9205172462233e4100fb5ca2a9950baa 1236 Packages.gz
 SHA1:
  b02a42fab3694aba3e5ef6c6fe7c1ef2baad5ebc 2882 Packages
  48918a4350c1019b1c0ef40294b9bc395014a03c 1351 Packages.bz2
- 2dcac33369e21bc2d8b96190112678e5c536f98c 1236 Packages.gz
+ 3d278d2e5e06fe4fd5cd65e2a55b6b635952de03 1236 Packages.gz
 SHA256:
  5458fc4f1963ae444b949ded60ab408ca8915238477a5aae2d6992206a011526 2882 Packages
  78a255aa6608d7471c4a70c6aa7b610b9fab25e9bc902d90baa2f454fccde738 1351 Packages.bz2
- f24643695a38bd6595b901e30430e8cae8ace6364c2ca8efcae1ffda802ceb3d 1236 Packages.gz
+ d1f48e24e0bb0515f02ad3695b8d512903386190eb9a36a74eaf514234ad820c 1236 Packages.gz

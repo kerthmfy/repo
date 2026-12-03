@@ -589,9 +589,13 @@ def app_install_page(repo, package, metadata):
     body = [
         "<h2>%s</h2>" % escape(app.get("title", "Install the app")),
         '<div class="box dashed">%s</div>' % notes if notes else "",
-        depiction_row(app_install_url(repo, package), "Install %s %s" % (app["name"], app["version"]),
-                      "Tap, then confirm Install"),
     ]
+    if app.get("ipa_url"):
+        body.append(depiction_row(app_install_url(repo, package), "Install %s %s" % (app["name"], app["version"]),
+                                  "Tap, then confirm Install"))
+    # Plain links, e.g. to the app or Cydia package that installs the app.
+    for link in app.get("links", []):
+        body.append(depiction_row(link["href"], link["title"], link.get("subtitle", "")))
     if app.get("source_url"):
         body.append(depiction_row(app["source_url"], "Where the app comes from", app.get("source_name", "")))
     body.append(back_link("../", name))
@@ -782,10 +786,11 @@ def write_site(repo_root):
             subpages.append(("screenshots", screenshots_page))
         if package.get("app_install"):
             subpages.append(("install", app_install_page))
-            (page_dir / "install").mkdir(parents=True, exist_ok=True)
-            (page_dir / "install" / "manifest.plist").write_text(
-                app_install_manifest(package), encoding="utf-8"
-            )
+            if package["app_install"].get("ipa_url"):
+                (page_dir / "install").mkdir(parents=True, exist_ok=True)
+                (page_dir / "install" / "manifest.plist").write_text(
+                    app_install_manifest(package), encoding="utf-8"
+                )
         for name, render in subpages:
             (page_dir / name).mkdir(parents=True, exist_ok=True)
             (page_dir / name / "index.html").write_text(

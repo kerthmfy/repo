@@ -43,7 +43,7 @@
       "description": [
         "Brings the Ultimate Guitar Tabs 2.1.0 app back to life on iOS 6, on iPad and iPhone.",
         "Search with live suggestions and artist pages, tabs and chords with diagrams and transpose, Top 100, Random, tab packs, What's new, favorites and the guitar tools, all fetched live from Ultimate Guitar's public pages. Tools pack, Guitar Tools and Tab Pro are unlocked. On iPad the app gets a native layout in portrait and landscape.",
-        "Needs the Ultimate Guitar Tabs 2.1.0 app, which can be installed from this page (AppSync required). On iPad it runs in iPad mode on its own; no Info.plist edits needed. Not affiliated with Ultimate Guitar."
+        "Needs the Ultimate Guitar Tabs app, version 2.1.0 (1.7.9 also works for search and tabs). Get it with Veteris; see below. On iPad it runs in iPad mode on its own. Not affiliated with Ultimate Guitar."
       ],
       "minimum_os": "6.0",
       "icon": "assets/icons/ug-revived.png",
@@ -56,18 +56,25 @@
       ],
       "featured": false,
       "app_install": {
-        "title": "Install Ultimate Guitar on device",
-        "subtitle": "Ultimate Guitar Tabs 2.1.0, from archive.org",
+        "title": "Get Ultimate Guitar Tabs",
+        "subtitle": "With Veteris",
         "name": "Ultimate Guitar Tabs",
         "version": "2.1.0",
-        "bundle_id": "com.ultimateguitar.tabs100",
-        "ipa_url": "https://archive.org/download/Ultimate_Guitar_Tabs_2.1.0_ios_3.1.2/Ultimate_Guitar_Tabs_2.1.0_ios_3.1.2.ipa",
-        "source_name": "archive.org",
-        "source_url": "https://archive.org/details/Ultimate_Guitar_Tabs_2.1.0_ios_3.1.2",
         "notes": [
-          "AppSync is required to install from this page.",
-          "This installs Ultimate Guitar Tabs 2.1.0, the version UG Revived works with, from its public copy on archive.org. Nothing is hosted here.",
-          "After it installs, open the app once. UG Revived does the rest."
+          "Ultimate Guitar Tabs is no longer on the App Store. Veteris can still download its old versions on iOS 6, using your Apple ID; a paid app needs to be in your purchases.",
+          "In Veteris, search for Ultimate Guitar Tabs and install version 2.1.0. UG Revived is made for 2.1.0. Version 1.7.9 also works for search and tabs, without the extras."
+        ],
+        "links": [
+          {
+            "title": "Open Veteris",
+            "subtitle": "Search “Ultimate Guitar Tabs”, then install 2.1.0",
+            "href": "veteris://"
+          },
+          {
+            "title": "Get Veteris",
+            "subtitle": "Veteris in Cydia (Victor Lobe's source)",
+            "href": "cydia://package/com.victorlobe.veteris"
+          }
         ]
       }
     },
