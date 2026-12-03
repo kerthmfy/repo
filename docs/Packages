@@ -23,14 +23,14 @@ Package: dev.kerthmfy.marquee
 Version: 1.0.7
 Architecture: iphoneos-arm
 Maintainer: kerthmfy
-Installed-Size: 2752
+Installed-Size: 2764
 Depends: firmware (>= 6.0)
 Replaces: com.kerthmfy.marquee.app (<< 1.0.6)
 Filename: debs/dev.kerthmfy.marquee_1.0.7_iphoneos-arm.deb
-Size: 1977500
-MD5sum: eb5e6f65765abb992ac3af9b3f8fcd7f
-SHA1: 5a834c336948486296684be1e8b70abafbcd8115
-SHA256: 83eb131ee61ab6837af941f6481b695f731391e79e18365060ea984db2849e5a
+Size: 1989906
+MD5sum: b923c9bb4774d10eaa0b52cfe2373a86
+SHA1: e6fb8f0f49bd8c8cc92b1e6f017ff8e9c941f3c6
+SHA256: bf40bb9ae4d3792744222f81fbf71e58e9b96279a14609a3c320aa0e9df8b436
 Section: Entertainment
 Priority: optional
 Homepage: https://github.com/kerthmfy/Marquee-ios6
