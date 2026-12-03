@@ -26,7 +26,7 @@
       ],
       "source": "https://github.com/kerthmfy/Marquee-ios6",
       "changelog": [
-        "1.0.6 — Package ID is now dev.kerthmfy.marquee; existing installs move over automatically.",
+        "1.0.6 — Package ID is now dev.kerthmfy.marquee. If an older version is installed, install this one over it.",
         "1.0.5 — Simplified app icon: bigger, heavier type inside a wider inner rule, so it reads at home-screen size.",
         "1.0.4 — Icon rebuilt from the SVG master; the Cydia page shows the rounded icon.",
         "1.0.3 — iPad section headers line up with the card column; a sync no longer drops the library.",
@@ -85,7 +85,7 @@
       "screenshots": [],
       "source": "https://github.com/kerthmfy/imdb-revival",
       "changelog": [
-        "1.8.2 — Package ID is now dev.kerthmfy.imdbrevival; existing installs move over automatically.",
+        "1.8.2 — Package ID is now dev.kerthmfy.imdbrevival. If an older version is installed, install this one over it.",
         "1.8.1 — iPhone support; Simkl sync works without a developer account; whole library imports on first launch; Cast & Crew with director and writer pages.",
         "1.7.0 — Check-ins and Simkl watch history.",
         "1.6.0 — Watchlist, synced with Simkl's Plan to Watch.",
@@ -93,20 +93,6 @@
         "1.4.0 — TV episode guides."
       ],
       "featured": false
-    }
-  ],
-  "transitional": [
-    {
-      "package": "com.kerthmfy.marquee.app",
-      "moved_to": "dev.kerthmfy.marquee"
-    },
-    {
-      "package": "com.kerth.imdbrevival",
-      "moved_to": "dev.kerthmfy.imdbrevival"
-    },
-    {
-      "package": "com.kerth.ugrevival",
-      "moved_to": "dev.kerthmfy.ugrevived"
     }
   ]
 }
