@@ -11,11 +11,11 @@
     {
       "slug": "respn",
       "package": "dev.kerthmfy.respn",
-      "tag": "ESPN ScoreCenter 3.2 tweak",
+      "tag": "ESPN ScoreCenter tweak",
       "description": [
-        "Brings the ESPN ScoreCenter 3.2 app back to life on iOS 6.",
-        "Scoreboards, Headlines, the Videos list, story pages, a game's STATS, RECAP and PREVIEW, and Standings, all drawn from ESPN's own live JSON. The dead ad slot above the tab bar is gone.",
-        "Needs the ESPN ScoreCenter app 3.2 (386) and Mobile Substrate. The app is no longer on the App Store; get it with Veteris, see below. Not affiliated with ESPN."
+        "Brings the ESPN ScoreCenter app back to life on iOS 6: ScoreCenter 3.2 (386) on iPhone, ScoreCenterXL 3.1.3 on iPad.",
+        "Scoreboards, Headlines, the Videos list, story pages, a game's STATS, RECAP and PREVIEW, and Standings, all drawn from ESPN's own live JSON. The dead ad slot above the tab bar is gone. On the iPad the board fills its window and the app opens on the NBA board by itself, with no dead Sign In.",
+        "Needs the ESPN ScoreCenter app and Mobile Substrate. The app is no longer on the App Store; get it with Veteris, see below. Settings > RE-SPN shows the mark and the acknowledgement. Not affiliated with ESPN."
       ],
       "minimum_os": "6.0",
       "icon": "assets/icons/respn.png",
@@ -27,6 +27,20 @@
       ],
       "source": "https://github.com/kerthmfy/respn",
       "changelog": [
+        "1.10.2 — The iPad picks the NBA again after the app is fully closed: the pick waits for the drawer's sports list instead of giving up on a grey page. SIGN IN also stays hidden after a cold launch.",
+        "1.10.1 — Team logos ask for an image over http, where the CDNs still answer; a refreshed board draws them again.",
+        "1.10.0 — The iPad's dead Sign In button and the myESPN panel's sign-in are hidden.",
+        "1.9.9 — The iPad opens on the NBA board by itself; 1.9.8 opened a board at all, taking the first sport in the drawer instead of the blank Home.",
+        "1.9.7 — A board without a Headlines section (NCAAF, NCAAM, the Premier League, LaLiga) gets one, drawn from ESPN's live news.",
+        "1.9.6 — A tapped clip plays fullscreen in the app's own player, with a way back out; 1.9.2-1.9.4 put a play button on the clip page and handed it to that player.",
+        "1.9.1 — A story's JSON is fetched off WebThread, a page asks as a desktop browser, and a clip gets an mp4 fallback; 1.9.0 points the iPad's video posters at the live CDN and drops its 2015 Cold Hard Facts cell.",
+        "1.8.0 — A tapped headline is a reader page of this tweak's, not ESPN's website.",
+        "1.7.0 — The iPad's board draws ESPN's live headlines, not its July 2015 payload.",
+        "1.6.0 — Standings draw in seed order, with the seed in a column.",
+        "1.5.0 — The iPad's standings panel draws a page from ESPN's standings JSON, not the raw JSON.",
+        "1.4.0 — The iPad's board fills its window (its panels a third of the screen each, the dead ad band gone), and its auto board maps to NASCAR.",
+        "1.2.0 — The iPad's sign-in panel is back (signed out, it is the Home), and the automatic sport pick is gone.",
+        "1.1.0 — The iPad gets its own dylib, RE-SPNPad (1.0.0), and takes the first sport in its drawer so a board loads.",
         "0.9.0 — Renamed to RE-SPN: package dev.kerthmfy.respn, /Library/RESPN. The package replaces the old one, so installing it removes ESPN Revival. Settings > RE-SPN shows the mark and the acknowledgement.",
         "0.8.2 — A logo a busy edge drops is retried once on the other CDN name, and an image gets a shorter timeout.",
         "0.8.0 — Standings draws from ESPN's own standings data, and the dead ad slot above the tab bar gives its height back to the board.",
@@ -43,7 +57,8 @@
         "version": "3.2 (386)",
         "notes": [
           "ESPN ScoreCenter is no longer on the App Store. Veteris can still download its old versions on iOS 6, using your Apple ID; a paid app needs to be in your purchases.",
-          "In Veteris, search for ESPN ScoreCenter and install version 3.2 (386). This tweak is made for that build."
+          "In Veteris, search for ESPN ScoreCenter and install version 3.2 (386). This tweak is made for that build.",
+          "On an iPad, install ScoreCenterXL 3.1.3 instead: the package carries a dylib for each app."
         ],
         "links": [
           {
