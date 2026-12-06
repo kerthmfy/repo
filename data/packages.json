@@ -9,6 +9,57 @@
   },
   "packages": [
     {
+      "slug": "respn",
+      "package": "dev.kerthmfy.respn",
+      "tag": "ESPN ScoreCenter 3.2 tweak",
+      "description": [
+        "Brings the ESPN ScoreCenter 3.2 app back to life on iOS 6.",
+        "Scoreboards, Headlines, the Videos list, story pages, a game's STATS, RECAP and PREVIEW, and Standings, all drawn from ESPN's own live JSON. The dead ad slot above the tab bar is gone.",
+        "Needs the ESPN ScoreCenter app 3.2 (386) and Mobile Substrate. The app is no longer on the App Store; get it with Veteris, see below. Not affiliated with ESPN."
+      ],
+      "minimum_os": "6.0",
+      "icon": "assets/icons/respn.png",
+      "screenshots": [
+        "assets/screenshots/respn/home.png",
+        "assets/screenshots/respn/standings.png",
+        "assets/screenshots/respn/video.png",
+        "assets/screenshots/respn/story.png"
+      ],
+      "source": "https://github.com/kerthmfy/respn",
+      "changelog": [
+        "0.9.0 — Renamed to RE-SPN: package dev.kerthmfy.respn, /Library/RESPN. The package replaces the old one, so installing it removes ESPN Revival. Settings > RE-SPN shows the mark and the acknowledgement.",
+        "0.8.2 — A logo a busy edge drops is retried once on the other CDN name, and an image gets a shorter timeout.",
+        "0.8.0 — Standings draws from ESPN's own standings data, and the dead ad slot above the tab bar gives its height back to the board.",
+        "0.7.1 — PREVIEW is told from RECAP by the game's own state; a scheduled game no longer drew a recap page.",
+        "0.6.4 — The Videos tab lists ESPN's live clips, a tapped clip plays on the device, and a tapped article draws its own story page.",
+        "0.6.2 — Headlines draws from ESPN's live news; 0.6.0 rebuilt a game's STATS from ESPN's own JSON.",
+        "0.1 — First release: the host swap from scores.espn.com to www.espn.com."
+      ],
+      "featured": true,
+      "app_install": {
+        "title": "Get ESPN ScoreCenter",
+        "subtitle": "With Veteris",
+        "name": "ESPN ScoreCenter",
+        "version": "3.2 (386)",
+        "notes": [
+          "ESPN ScoreCenter is no longer on the App Store. Veteris can still download its old versions on iOS 6, using your Apple ID; a paid app needs to be in your purchases.",
+          "In Veteris, search for ESPN ScoreCenter and install version 3.2 (386). This tweak is made for that build."
+        ],
+        "links": [
+          {
+            "title": "Open Veteris",
+            "subtitle": "Search “ESPN ScoreCenter”, then install 3.2",
+            "href": "veteris://"
+          },
+          {
+            "title": "Get Veteris",
+            "subtitle": "Veteris in Cydia (Victor Lobe's source)",
+            "href": "cydia://package/com.victorlobe.veteris"
+          }
+        ]
+      }
+    },
+    {
       "slug": "marquee",
       "package": "dev.kerthmfy.marquee",
       "tag": "Simkl client",

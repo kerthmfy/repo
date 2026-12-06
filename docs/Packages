@@ -41,6 +41,29 @@ Depiction: https://kerthmfy.github.io/repo/p/marquee/
 Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png
 Name: Marquee
 
+Package: dev.kerthmfy.respn
+Version: 0.9.0
+Architecture: iphoneos-arm
+Maintainer: kerthmfy
+Installed-Size: 376
+Depends: mobilesubstrate, preferenceloader
+Conflicts: dev.kerthmfy.espnrevival
+Replaces: dev.kerthmfy.espnrevival (<< 0.9.0)
+Filename: debs/dev.kerthmfy.respn_0.9.0_iphoneos-arm.deb
+Size: 171304
+MD5sum: c2d58e389483b4adb771001df524d7d2
+SHA1: aa2c572bb2a4aeed4cce84140f08d5fe7c0c13c7
+SHA256: 8b5c08876a7b83ff49c1b9712d4fa36b536cbb13f5a7f256cf2bf0c7408f18dd
+Section: Tweaks
+Priority: optional
+Homepage: https://github.com/kerthmfy/respn
+Description: RE-SPN. Brings the ESPN ScoreCenter app back to life on iOS 6. ScoreCenter 3.2 asks scores.espn.com, which no longer answers; this tweak rewrites that host to www.espn.com, where ESPN still serves the same JSON, and hands the app the upstream body untouched. Covers the launch bootstrap, the menu and the per-sport scoreboards (NFL, NCAA football, NBA, NCAA basketball, MLB, NHL, Premier League, MLS, LaLiga). The game screen's STATS page is rebuilt from ESPN's own game JSON, and its dead buttons (tickets, PickCenter, watch, game alerts) are dropped, leaving only what can be revived. The dead sport=top slug is walked for both the scoreboard and the Headlines tab. The Videos tab lists ESPN's live clips again, and a tapped clip plays its HLS stream in an on-device page; a tapped story is rebuilt from ESPN's own article HTML. Needs the ESPN ScoreCenter app, version 3.2. Not affiliated with ESPN.
+Tag: purpose::extension
+Author: kerthmfy
+Depiction: https://kerthmfy.github.io/repo/p/respn/
+Icon: https://kerthmfy.github.io/repo/assets/icons/respn.png
+Name: RE-SPN
+
 Package: dev.kerthmfy.ugrevived
 Version: 1.1.3
 Architecture: iphoneos-arm
