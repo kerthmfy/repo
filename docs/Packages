@@ -42,22 +42,22 @@ Icon: https://kerthmfy.github.io/repo/assets/icons/marquee.png
 Name: Marquee
 
 Package: dev.kerthmfy.respn
-Version: 1.10.2
+Version: 1.10.3
 Architecture: iphoneos-arm
 Maintainer: kerthmfy
 Installed-Size: 536
 Depends: mobilesubstrate, preferenceloader
 Conflicts: dev.kerthmfy.espnrevival
 Replaces: dev.kerthmfy.espnrevival (<< 0.9.0)
-Filename: debs/dev.kerthmfy.respn_1.10.2_iphoneos-arm.deb
-Size: 203502
-MD5sum: 3d3697c8193616e57511a97d2429f2ee
-SHA1: 8f2f19cb3a6372b199a266d24ba81afe4c79af81
-SHA256: 0e75f56f5a384b19ccd1326881d220c83c53fff3f5bd12019ecabb99d70489a6
+Filename: debs/dev.kerthmfy.respn_1.10.3_iphoneos-arm.deb
+Size: 204040
+MD5sum: e1cbc5ba11b035bcae6200169baa8d9f
+SHA1: 61b4d59a12a60819f0c7bf95e2169b1293c3d54c
+SHA256: eb066ba51f1f62b1da5cf571201d3fb0f335b0750da789fb59d1f22705047bfb
 Section: Tweaks
 Priority: optional
 Homepage: https://github.com/kerthmfy/respn
-Description: RE-SPN. Brings the ESPN ScoreCenter app back to life on iOS 6. ScoreCenter 3.2 asks scores.espn.com, which no longer answers; this tweak rewrites that host to www.espn.com, where ESPN still serves the same JSON, and hands the app the upstream body untouched. Covers the launch bootstrap, the menu and the per-sport scoreboards (NFL, NCAA football, NBA, NCAA basketball, MLB, NHL, Premier League, MLS, LaLiga). The game screen's STATS page is rebuilt from ESPN's own game JSON, and its dead buttons (tickets, PickCenter, watch, game alerts) are dropped, leaving only what can be revived. The dead sport=top slug is walked for both the scoreboard and the Headlines tab. The Videos tab lists ESPN's live clips again, and a tapped clip plays its HLS stream in an on-device page; a tapped story is rebuilt from ESPN's own article HTML. The auto board the iPad opens has no path of its own, so its standings and headlines come from ESPN's NASCAR Cup Series data. On the iPad the board opens on the NBA by itself, even after the app is fully closed, and is also fitted to its window (the split view's panels take a third of the screen each, and the board runs to the bottom instead of leaving the dead ad slot's band), its standings panel draws a page built from ESPN's standings JSON instead of the raw JSON, its headlines are the live ones, not the board payload's July 2015 items, its video posters come from the live CDN instead of the dead one, the held 2015 Cold Hard Facts cell is dropped, the dead Sign In button is made to stay hidden and the myESPN panel's sign-in with it, and a tapped headline or clip opens a reader page of this tweak's, not ESPN's website. Needs the ESPN ScoreCenter app, version 3.2. Ships RE-SPN for the iPhone app and RE-SPNPad for the iPad app. Not affiliated with ESPN.
+Description: RE-SPN. Brings the ESPN ScoreCenter app back to life on iOS 6. ScoreCenter 3.2 asks scores.espn.com, which no longer answers; this tweak rewrites that host to www.espn.com, where ESPN still serves the same JSON, and hands the app the upstream body untouched. Covers the launch bootstrap, the menu and the per-sport scoreboards (NFL, NCAA football, NBA, NCAA basketball, MLB, NHL, Premier League, MLS, LaLiga). The game screen's STATS page is rebuilt from ESPN's own game JSON, and its dead buttons (tickets, PickCenter, watch, game alerts) are dropped, leaving only what can be revived. The dead sport=top slug is walked for both the scoreboard and the Headlines tab. The Videos tab lists ESPN's live clips again, and a tapped clip plays in the device's own full-screen player, its page showing one play button, the video's own; a tapped story is rebuilt from ESPN's own article HTML. The auto board the iPad opens has no path of its own, so its standings and headlines come from ESPN's NASCAR Cup Series data. On the iPad the board opens on the NBA by itself, even after the app is fully closed, and is also fitted to its window (the split view's panels take a third of the screen each, and the board runs to the bottom instead of leaving the dead ad slot's band), its standings panel draws a page built from ESPN's standings JSON instead of the raw JSON, its headlines are the live ones, not the board payload's July 2015 items, its video posters come from the live CDN instead of the dead one, the held 2015 Cold Hard Facts cell is dropped, the dead Sign In button is made to stay hidden and the myESPN panel's sign-in with it, and a tapped headline or clip opens a reader page of this tweak's, not ESPN's website. Needs the ESPN ScoreCenter app, version 3.2. Ships RE-SPN for the iPhone app and RE-SPNPad for the iPad app. Not affiliated with ESPN.
 Tag: purpose::extension
 Author: kerthmfy
 Depiction: https://kerthmfy.github.io/repo/p/respn/

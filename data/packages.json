@@ -27,6 +27,7 @@
       ],
       "source": "https://github.com/kerthmfy/respn",
       "changelog": [
+        "1.10.3 — A clip's page has one play button, the video's own, and a tap plays the clip full screen, in the device's own player, instead of inside the page.",
         "1.10.2 — The iPad picks the NBA again after the app is fully closed: the pick waits for the drawer's sports list instead of giving up on a grey page. SIGN IN also stays hidden after a cold launch.",
         "1.10.1 — Team logos ask for an image over http, where the CDNs still answer; a refreshed board draws them again.",
         "1.10.0 — The iPad's dead Sign In button and the myESPN panel's sign-in are hidden.",
